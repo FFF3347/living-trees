@@ -1,0 +1,60 @@
+{
+  "version": "previous",
+  "stats": [
+    {
+      "tick": 0,
+      "time": 2.3,
+      "wind": 6.6,
+      "leaves": 42438,
+      "initial": 157516,
+      "after": 160956,
+      "created": 56688,
+      "cleared": 53248,
+      "petiole": {
+        "leaves": 328,
+        "contacts": 1015,
+        "own": 278,
+        "deep": 717
+      },
+      "touched": 37587
+    },
+    {
+      "tick": 50,
+      "time": 3.13,
+      "wind": 20.65,
+      "leaves": 42438,
+      "initial": 168141,
+      "after": 170991,
+      "created": 60311,
+      "cleared": 57461,
+      "petiole": {
+        "leaves": 331,
+        "contacts": 1022,
+        "own": 289,
+        "deep": 713
+      },
+      "touched": 38313
+    },
+    {
+      "tick": 102,
+      "time": 4,
+      "wind": 7.86,
+      "leaves": 42438,
+      "initial": 158303,
+      "after": 161829,
+      "created": 56432,
+      "cleared": 52906,
+      "petiole": {
+        "leaves": 329,
+        "contacts": 996,
+        "own": 273,
+        "deep": 697
+      },
+      "touched": 37706
+    }
+  ],
+  "frames": 103,
+  "maxAngleStepDegrees": 60.98959126996912,
+  "previousPairHits": 94,
+  "inspectionPairHits": 0
+}

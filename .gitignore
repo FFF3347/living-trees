@@ -1,0 +1,8 @@
+.DS_Store
+node_modules/
+# Local still frames and QA logs from the WebGL capture host
+/tests/study-*/
+
+/tests/*.jpg
+/tests/baseline/*.tmp
+*.log
