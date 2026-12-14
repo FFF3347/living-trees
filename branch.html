@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#edece8">
+<link rel="icon" href="data:,">
+<title>Living Forest · Leaf contact</title>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#30352e;background:#edece8;font:14px -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;overflow:hidden}
+canvas{width:100vw;height:100dvh;display:block;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+button,a{font:inherit;cursor:pointer;color:inherit;text-decoration:none}
+button{background:none;outline-offset:3px;white-space:nowrap;border:0;padding:10px 13px;border-radius:30px;font-weight:500}
+button:hover{background:#e3e3db}
+button[aria-pressed=true]{background:#27372d;color:#fff}
+button:disabled{opacity:.4;cursor:default}
+nav,.top{position:fixed;display:flex;align-items:center;gap:4px}
+nav{bottom:max(env(safe-area-inset-bottom),23px);left:50%;transform:translateX(-50%);background:#fffcf7f5;padding:5px;border-radius:27px;box-shadow:0 4px 22px #29271912;border:1px solid #504f4024}
+.top{inset:20px 25px auto;justify-content:space-between;pointer-events:none}
+.top>*{pointer-events:auto}
+#back{font:italic 22px Georgia,serif;letter-spacing:-.55px}
+#wind{font-size:13px;font-variant-numeric:tabular-nums}
+#wind:before{content:"";display:inline-block;margin:0 7px 2px 0;background:#819873;width:6px;height:6px;border-radius:100%}
+#pause{font-size:16px;min-width:40px;padding:8px}
+#divider{position:fixed;top:12%;height:74%;left:50%;border-left:1px solid #51433126;pointer-events:none}
+.label{position:fixed;top:13%;transform:translateX(-50%);text-align:center;font:italic 22px Georgia,serif;pointer-events:none;white-space:nowrap}
+.label small{display:block;font:12px system-ui;letter-spacing:.01em;margin:5px 0;font-variant-numeric:tabular-nums}
+#before{left:25%}#after{left:75%}
+section:not(.compare) .label,section:not(.compare) #divider,.hidden{display:none}
+#tip{position:fixed;left:26px;bottom:35px;font-size:12px;color:#56594e}
+#busy{position:fixed;left:50%;top:48%;transform:translate(-50%,-50%);font:italic 22px Georgia,serif}
+@media(max-width:1000px){#tip{display:none}}
+@media(max-width:640px){.top{inset:15px 14px auto}#back{font-size:18px}nav{font-size:12px;width:max-content;max-width:98%;padding:3px;gap:1px}button{padding:9px 7px}#pause{min-width:29px;padding:5px}.label{top:16%;font-size:16px}.label small{font-size:10px}}
+@media(max-width:430px){nav{font-size:11px}button{padding-inline:5px}}
+@media(max-width:365px){nav{display:grid;grid-template-columns:repeat(4,1fr);border-radius:18px}button{padding:6px 12px}}
+</style>
+</head>
+<body>
+<canvas id="scene" aria-label="Free orbit around a simulated maple branch. Drag to rotate and scroll to zoom."></canvas>
+<section id="ui">
+ <div class="top"><a href="./forest.html" id="back">← Acer rubrum</a><output id="wind">Branch 572</output></div>
+ <div id="divider"></div>
+ <div class="label" id="before">Disks<small id="countA"></small></div>
+ <div class="label" id="after">Blade surfaces<small id="countB"></small></div>
+ <div id="tip">513 leaves · . steps one frame · H hides controls</div>
+ <nav aria-label="Branch study">
+  <button id="pause" aria-label="Pause" title="Pause or resume (Space)">Ⅱ</button>
+  <button id="slow" aria-label="Quarter speed" aria-pressed="false" title="Quarter speed (S) · Step one frame (.)">¼×</button>
+  <button id="wide" aria-pressed="true" title="Whole branch (1)">Branch</button>
+  <button id="pair" aria-pressed="false" title="Leaves 13805 and 13808 (2)">Pair</button>
+  <button id="side" aria-pressed="false" title="View along the blade (3)">Edge</button>
+  <button id="dance" aria-pressed="false" title="Watch two leaves touch and release (4)">Dance</button>
+  <button id="compare" aria-pressed="false" title="Same branch, wind and time (C)">Compare</button>
+  <button id="gust" title="Wind pulse (G)">Gust ↗</button>
+ </nav>
+</section>
+<div id="busy">Growing the branch…</div>
+<script type="module" src="./branch.js"></script>
+</body>
+</html>

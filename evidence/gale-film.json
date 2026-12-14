@@ -1,0 +1,121 @@
+{
+  "film": {
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 3840,
+        "height": 2160,
+        "color_space": "bt709",
+        "color_transfer": "bt709",
+        "color_primaries": "bt709",
+        "r_frame_rate": "60/1",
+        "duration": "18.000000",
+        "nb_frames": "1080"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "48000",
+        "channels": 2,
+        "r_frame_rate": "0/0",
+        "duration": "18.000000",
+        "nb_frames": "845"
+      },
+      {
+        "codec_name": "bin_data",
+        "codec_type": "data",
+        "r_frame_rate": "0/0",
+        "duration": "18.000000",
+        "nb_frames": "4"
+      }
+    ],
+    "chapters": [
+      {
+        "start_time": "0.000000",
+        "end_time": "4.500000",
+        "tags": {
+          "title": "Red maple · Gale"
+        }
+      },
+      {
+        "start_time": "4.500000",
+        "end_time": "9.000000",
+        "tags": {
+          "title": "English oak · Gale"
+        }
+      },
+      {
+        "start_time": "9.000000",
+        "end_time": "13.500000",
+        "tags": {
+          "title": "Silver birch · Gale"
+        }
+      },
+      {
+        "start_time": "13.500000",
+        "end_time": "18.000000",
+        "tags": {
+          "title": "Weeping willow · Gale"
+        }
+      }
+    ],
+    "maxTimeError": 3e-7
+  },
+  "decoded": 1080,
+  "distinct": 1080,
+  "analysisSize": [
+    256,
+    144
+  ],
+  "takes": [
+    {
+      "start": 0,
+      "end": 4.5,
+      "title": "Red maple · Gale",
+      "minLuma": 127.1714138,
+      "maxLuma": 132.2668728,
+      "peakStep": 2.3215061,
+      "peakFrame": 195,
+      "cutStep": null,
+      "medianStep": 1.1087511,
+      "p95Step": 1.966173
+    },
+    {
+      "start": 4.5,
+      "end": 9,
+      "title": "English oak · Gale",
+      "minLuma": 125.909885,
+      "maxLuma": 129.2721354,
+      "peakStep": 3.1142849,
+      "peakFrame": 474,
+      "cutStep": 24.7719455,
+      "medianStep": 1.629069,
+      "p95Step": 2.8660482
+    },
+    {
+      "start": 9,
+      "end": 13.5,
+      "title": "Silver birch · Gale",
+      "minLuma": 130.7180718,
+      "maxLuma": 136.3847114,
+      "peakStep": 0.9402398,
+      "peakFrame": 718,
+      "cutStep": 20.3112793,
+      "medianStep": 0.4506565,
+      "p95Step": 0.7919922
+    },
+    {
+      "start": 13.5,
+      "end": 18,
+      "title": "Weeping willow · Gale",
+      "minLuma": 117.5130208,
+      "maxLuma": 123.3587782,
+      "peakStep": 2.6557075,
+      "peakFrame": 1007,
+      "cutStep": 15.9238281,
+      "medianStep": 1.2975532,
+      "p95Step": 2.42787
+    }
+  ]
+}

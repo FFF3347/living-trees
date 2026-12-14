@@ -1,0 +1,141 @@
+{
+  "film": {
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 3840,
+        "height": 2160,
+        "color_space": "bt709",
+        "color_transfer": "bt709",
+        "color_primaries": "bt709",
+        "r_frame_rate": "60/1",
+        "duration": "34.000000",
+        "nb_frames": "2040"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "48000",
+        "channels": 2,
+        "r_frame_rate": "0/0",
+        "duration": "34.000000",
+        "nb_frames": "1595"
+      },
+      {
+        "codec_name": "bin_data",
+        "codec_type": "data",
+        "r_frame_rate": "0/0",
+        "duration": "34.000000",
+        "nb_frames": "5"
+      }
+    ],
+    "chapters": [
+      {
+        "start_time": "0.000000",
+        "end_time": "7.000000",
+        "tags": {
+          "title": "Red maple · Drift"
+        }
+      },
+      {
+        "start_time": "7.000000",
+        "end_time": "13.000000",
+        "tags": {
+          "title": "Red maple · Leaf mechanics"
+        }
+      },
+      {
+        "start_time": "13.000000",
+        "end_time": "20.000000",
+        "tags": {
+          "title": "English oak · Drift"
+        }
+      },
+      {
+        "start_time": "20.000000",
+        "end_time": "27.000000",
+        "tags": {
+          "title": "Silver birch · Drift"
+        }
+      },
+      {
+        "start_time": "27.000000",
+        "end_time": "34.000000",
+        "tags": {
+          "title": "Weeping willow · Drift"
+        }
+      }
+    ],
+    "maxTimeError": 3e-7
+  },
+  "identicalDriftPackets": 1680,
+  "decoded": 2040,
+  "distinct": 2040,
+  "analysisSize": [
+    256,
+    144
+  ],
+  "takes": [
+    {
+      "start": 0,
+      "end": 7,
+      "title": "Red maple · Drift",
+      "minLuma": 102.8166504,
+      "maxLuma": 128.9956868,
+      "peakStep": 5.5309516,
+      "peakFrame": 176,
+      "cutStep": null,
+      "medianStep": 2.3487413,
+      "p95Step": 5.3046604
+    },
+    {
+      "start": 7,
+      "end": 13,
+      "title": "Red maple · Leaf mechanics",
+      "minLuma": 10.0638835,
+      "maxLuma": 24.8976237,
+      "peakStep": 1.9967177,
+      "peakFrame": 478,
+      "cutStep": 94.1400282,
+      "medianStep": 0.8563097,
+      "p95Step": 1.7006293
+    },
+    {
+      "start": 13,
+      "end": 20,
+      "title": "English oak · Drift",
+      "minLuma": 98.1631673,
+      "maxLuma": 125.5036621,
+      "peakStep": 5.5692546,
+      "peakFrame": 1020,
+      "cutStep": 90.8915473,
+      "medianStep": 2.9463976,
+      "p95Step": 5.145752
+    },
+    {
+      "start": 20,
+      "end": 27,
+      "title": "Silver birch · Drift",
+      "minLuma": 116.211697,
+      "maxLuma": 139.8635525,
+      "peakStep": 2.4822862,
+      "peakFrame": 1440,
+      "cutStep": 34.5921766,
+      "medianStep": 1.3915473,
+      "p95Step": 2.2964138
+    },
+    {
+      "start": 27,
+      "end": 34,
+      "title": "Weeping willow · Drift",
+      "minLuma": 94.998291,
+      "maxLuma": 122.793674,
+      "peakStep": 5.0008409,
+      "peakFrame": 1860,
+      "cutStep": 41.8889431,
+      "medianStep": 2.730957,
+      "p95Step": 4.7380642
+    }
+  ]
+}

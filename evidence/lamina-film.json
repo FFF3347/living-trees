@@ -1,0 +1,64 @@
+{
+  "film": {
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 3840,
+        "height": 2160,
+        "color_space": "bt709",
+        "color_transfer": "bt709",
+        "color_primaries": "bt709",
+        "r_frame_rate": "60/1",
+        "duration": "6.000000",
+        "nb_frames": "360"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "48000",
+        "channels": 2,
+        "r_frame_rate": "0/0",
+        "duration": "6.000000",
+        "nb_frames": "283"
+      },
+      {
+        "codec_name": "bin_data",
+        "codec_type": "data",
+        "r_frame_rate": "0/0",
+        "duration": "6.000000",
+        "nb_frames": "1"
+      }
+    ],
+    "chapters": [
+      {
+        "start_time": "0.000000",
+        "end_time": "6.000000",
+        "tags": {
+          "title": "Red maple · Lamina"
+        }
+      }
+    ],
+    "maxTimeError": 3e-7
+  },
+  "decoded": 360,
+  "distinct": 360,
+  "analysisSize": [
+    256,
+    144
+  ],
+  "takes": [
+    {
+      "start": 0,
+      "end": 6,
+      "title": "Red maple · Lamina",
+      "minLuma": 3.7751465,
+      "maxLuma": 20.2177463,
+      "peakStep": 2.2430013,
+      "peakFrame": 140,
+      "cutStep": null,
+      "medianStep": 0.8329536,
+      "p95Step": 1.6681044
+    }
+  ]
+}

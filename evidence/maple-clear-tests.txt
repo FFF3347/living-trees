@@ -1,0 +1,66 @@
+
+> living-forest@1.2.0 test
+> node --test tests/*.test.js
+
+480 leaves, 2311 finite disk tests, 285 contacts, no misses.
+42438 leaves, 284143 tests, 11935 contacts, 6625 blades adjusted, 7865 original pairs separated.
+✔ Finite oriented disks have chord, radial and plane separation checks (1.119042ms)
+✔ The spatial hash finds exactly the same blade pairs as exhaustive search (34.529542ms)
+✔ Two coplanar blades rotate apart with their pivots fixed as the branch moves (0.434916ms)
+✔ A full seeded crown responds to local collisions. Rotations and leaf counts stay bounded. (2902.435709ms)
+✔ All species expose an inspectable twig and make bounded contact corrections (4364.631042ms)
+{
+  hits: 414,
+  post: 0,
+  min: 0.0015911152000566305,
+  max: 0.00750604813334543,
+  maxError: 2.4022927855417496e-14
+}
+✔ Contact film tracks actual shared lamina points before and after correction (4380.060417ms)
+✔ Finite capsule contact handles endpoints, parallel spans, crossings and tangency (0.772875ms)
+✔ A moving tether stays attached, clears the trunk and registers real impacts on every species (2593.457375ms)
+✔ The sleeve detaches during juvenile growth and remounts on the same span (69.151875ms)
+✔ The load affects bending at the support and the root (377.892917ms)
+✔ Internal contact forces cancel at the root and are active during a gust (262.271042ms)
+✔ Continuous camera motion and matching loop tangents in both orientations (41.109167ms)
+✔ The opening shot clears every woody span on the animated default tree (2561.461375ms)
+✔ The demo plants 10,000 stems, including all four species, with conservative rock clearance (89.748542ms)
+✔ Recover surface elevations from actual tile triangles, including both diagonals and edges (10.924958ms)
+✔ Pinned roots in the valley — slope (54.88525ms)
+✔ Pinned roots in the valley — hollow (1.381375ms)
+✔ Pinned roots in the valley — tile boundary (0.796709ms)
+✔ Sphere contact follows the slope normal and shoot constraints inherit the optional surface (184.401667ms)
+✔ Seed, density, exclusion, chronological rewind and cleanup (27.659959ms)
+✔ Wind front propagates, shelters downwind, rings down and has identical trunk phase at every LOD (4.130209ms)
+✔ The public API runs the original full maple through the macro and wide shots (2367.83275ms)
+✔ A planted tree follows the exact triangle surface in world space and rejects rocks (69.146541ms)
+✔ Material detail preserves the four original cutout and contact masks per species (44.299833ms)
+✔ Full-screen and legacy macro shots retain native detail within the UHD budget (0.503792ms)
+✔ Opposite paired maple buds and alternate buds share the transported branch frame (425.25475ms)
+✔ Upstream crowding changes the local wind. Gravity and flow act independently. (0.415625ms)
+✔ Angular feedback has a per-step rate limit while wind continues at display rate (0.365125ms)
+✔ The background solver receives the phase, orientation, shelter and gravity of every blade (1.633125ms)
+✔ A displayed-pose snapshot searches every deformed blade, including new crossings (4074.518958ms)
+✔ Study has eleven shots, with 70 leaf frames and no test load (495.777792ms)
+✔ Study shows only separated meshes throughout the paired closeup (2997.173958ms)
+✔ Same maple topology, shared bearing, distinct speed and stress histories (2672.080209ms)
+✔ Beam section obeys fourth and third power laws. Drag is signed and quadratic. (0.508416ms)
+✔ A seed reproduces geometry independently of the wind. (275.585666ms)
+✔ Without loads or initial momentum the reference configuration is an equilibrium. (365.245625ms)
+✔ Root moment equals the sum of independent gravity torques, including leaf mass. (50.684708ms)
+✔ Removing foliage reduces both weight and initial wind force. (55.177875ms)
+✔ A stiffer tree at low wind bends less. Heading reverses horizontal load. (843.2145ms)
+✔ A moving pulse bends a still canopy, then damped motion decays. (986.579625ms)
+✔ A larger damping ratio attenuates free motion. (219.786917ms)
+✔ Growth creates shoots in parent order and conserves each segment length. (142.506125ms)
+✔ A fixed step gives matching trajectories for 30 Hz and 60 Hz callers. (275.896333ms)
+✔ All species remain finite under severe loading and enforce the angular bound. (1315.178834ms)
+✔ Parameters are range checked atomically. (16.157625ms)
+ℹ tests 45
+ℹ suites 0
+ℹ pass 45
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7415.129042

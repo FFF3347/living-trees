@@ -1,0 +1,56 @@
+import {refineLeaves, leafPlate, cloudCells, forestLight, lightingPresets, Forest, ForestView, Terrain, TreeSimulation, windSequence, weatherAt, terrainGeometry, treeView, branchStudy, placeCamera, snapshot, type Species} from 'living-forest';
+import {Forest as Headless} from 'living-forest/simulation';
+import {Scene, Mesh, PerspectiveCamera, Ray} from 'three';
+
+const surface = new Terrain({bounds:[-8,-8,8,8], columns:32, height:(x,z)=>x+z});
+const tree = new TreeSimulation({surface, species:'oak', sapling:true, leafBreeze:1, windRipple:.8, trunkFlex:3}).step();
+const choices:Species[] = [tree.species,'willow'];
+const model: Headless = new Forest({surface, count:3, species:choices});
+const view = new ForestView(model);
+new Scene().add(view.group, new Mesh(terrainGeometry(surface.tiles[0])));
+model.setYear(94).setWind(4).clearGusts().gust(3,4).seek(1);
+view.update(new PerspectiveCamera(),1);
+const hit = view.pick(new Ray());
+if (hit) model.motion(hit.tree);
+view.dispose();
+model.dispose();
+
+const rig = forestLight({lighting:'dawn',rays:.7,exposure:.1,backlight:true,pollen:200});
+new Scene().add(rig.group);
+if(rig.cloudy)rig.setClouds(await cloudCells());
+rig.setClouds(null).setTime(3).configure({lighting:'silver'}).configure({bearing:lightingPresets.gold.bearing});
+const display = treeView(tree,{lighting:rig,stream:true,crown:{budget:72,friction:.42}});
+display.update(false,{camera:new PerspectiveCamera()});
+const refined:number|undefined=display.crown?.stats.count;
+const supported:boolean|undefined=display.crown?.hasContact(0,1);
+new Scene().add(display.group);
+tree.configure({trunkFlex:tree.settings.trunkFlex}).gust(10).advance(1/30);
+const breeze = windSequence(tree);
+breeze.advance(1/30);
+tree.configure(weatherAt(breeze.time));
+display.update();
+await display.ready;
+display.display({macro:true,clay:false,bare:false});
+if(display.focus)display.display({anatomy:{index:display.focus.index,progress:.57}});
+display.rootContact?.image;
+display.focus?.segment.end.clone();
+placeCamera(new PerspectiveCamera(),8,tree);
+const blades: number = display.contact.blades.length;
+const angles: Float32Array = snapshot(tree,display.leafGeometry).arrays.hinge;
+display.dispose();
+rig.dispose();
+const study=branchStudy(tree,1,{friction:.42});
+const twig=treeView(tree,{study});
+study.select('surface');
+const touching:boolean=study.hasContact(0,1);
+const impact=study.contactAt(0,1);
+const leaf=study.sampleLeaf(0);
+if(leaf){
+  const plate=leafPlate(study,[0]);
+  const curved=refineLeaves([leaf],12);
+  plate.display(curved,.35,2);
+  if(impact)study.section(leaf,impact.normal,impact.point.dot(impact.normal));
+  plate.dispose();
+}
+const crossings:number=study.audit('disk').hits;
+twig.dispose();

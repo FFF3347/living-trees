@@ -1,0 +1,65 @@
+{
+  "seed": 19,
+  "species": "maple",
+  "seconds": 30,
+  "samplesPerSecond": 30,
+  "deltaSeconds": 0.5,
+  "previous": {
+    "twigCount": 99,
+    "bladeCount": 324,
+    "windMetresPerSecond": {
+      "median": 10.427,
+      "p95": 17.812,
+      "peak": 22.236
+    },
+    "twigDeltaCm": {
+      "median": 4.465,
+      "p95": 29.716,
+      "peak": 89.451
+    },
+    "stemTopDeltaCm": {
+      "median": 1.822,
+      "p95": 10.652,
+      "peak": 14.485
+    },
+    "hingeDeltaDegrees": {
+      "median": 2.832,
+      "p95": 9.262,
+      "peak": 54.217
+    },
+    "twistDeltaDegrees": {
+      "median": 2.058,
+      "p95": 7.015,
+      "peak": 16.336
+    }
+  },
+  "current": {
+    "twigCount": 99,
+    "bladeCount": 324,
+    "windMetresPerSecond": {
+      "median": 13.158,
+      "p95": 25.031,
+      "peak": 31.994
+    },
+    "twigDeltaCm": {
+      "median": 16.266,
+      "p95": 61.659,
+      "peak": 146.342
+    },
+    "stemTopDeltaCm": {
+      "median": 6.771,
+      "p95": 19.465,
+      "peak": 24.996
+    },
+    "hingeDeltaDegrees": {
+      "median": 3.343,
+      "p95": 13.188,
+      "peak": 50.552
+    },
+    "twistDeltaDegrees": {
+      "median": 2.439,
+      "p95": 8.792,
+      "peak": 20.623
+    }
+  }
+}

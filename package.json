@@ -1,11 +1,54 @@
 {
-  "name": "living-trees",
-  "version": "1.0.0",
+  "name": "living-forest",
+  "version": "1.18.0",
   "private": true,
   "type": "module",
-  "exports": "./lib/tree.js",
+  "description": "Articulated trees, individual leaves and wind for Three.js and WebGL 2",
+  "types": "./forest/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./forest/index.d.ts",
+      "import": "./forest/index.js"
+    },
+    "./simulation": {
+      "types": "./forest/simulation.d.ts",
+      "import": "./forest/simulation.js"
+    },
+    "./tree": {
+      "types": "./forest/tree.d.ts",
+      "import": "./lib/tree.js"
+    }
+  },
+  "files": [
+    "forest",
+    "lib/tree.js",
+    "lib/ripple.js",
+    "lib/contact.js",
+    "lib/three.core.min.js",
+    "lib/LICENSE",
+    "FOREST.md",
+    "GROWTH.md",
+    "canopy.js",
+    "leaf.js",
+    "lib/canopy-flight.js",
+    "lib/leaf-layout.js",
+    "lib/leaf-contact.js",
+    "lib/leaf-worker.js",
+    "lib/leaf-stream.js",
+    "lib/orientation.js",
+    "lib/petioles.js",
+    "lib/surface-audit.js",
+    "lib/snapshot.js",
+    "lib/check-worker.js",
+    "lib/contact-motion.js",
+    "lib/study-leaves.js"
+  ],
+  "peerDependencies": {
+    "three": ">=0.171.0 <0.172.0"
+  },
   "scripts": {
     "test": "node --test tests/*.test.js",
-    "example": "node examples/gust.js"
+    "example": "node examples/gust.js",
+    "check:package": "node tools/check-package.mjs"
   }
 }

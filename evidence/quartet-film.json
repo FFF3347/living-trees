@@ -1,0 +1,337 @@
+{
+  "film": {
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 3840,
+        "height": 2160,
+        "color_space": "bt709",
+        "color_transfer": "bt709",
+        "color_primaries": "bt709",
+        "r_frame_rate": "60/1",
+        "duration": "128.000000",
+        "nb_frames": "7680"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "48000",
+        "channels": 2,
+        "r_frame_rate": "0/0",
+        "duration": "128.000000",
+        "nb_frames": "6001"
+      },
+      {
+        "codec_name": "bin_data",
+        "codec_type": "data",
+        "r_frame_rate": "0/0",
+        "duration": "128.000000",
+        "nb_frames": "12"
+      }
+    ],
+    "chapters": [
+      {
+        "start_time": "0.000000",
+        "end_time": "12.000000",
+        "tags": {
+          "title": "Red maple · Crown"
+        }
+      },
+      {
+        "start_time": "12.000000",
+        "end_time": "24.000000",
+        "tags": {
+          "title": "Red maple · Leaves"
+        }
+      },
+      {
+        "start_time": "24.000000",
+        "end_time": "36.000000",
+        "tags": {
+          "title": "Silver birch · Leaves"
+        }
+      },
+      {
+        "start_time": "36.000000",
+        "end_time": "48.000000",
+        "tags": {
+          "title": "Silver birch · Crown"
+        }
+      },
+      {
+        "start_time": "48.000000",
+        "end_time": "60.000000",
+        "tags": {
+          "title": "English oak · Crown"
+        }
+      },
+      {
+        "start_time": "60.000000",
+        "end_time": "72.000000",
+        "tags": {
+          "title": "English oak · Leaves"
+        }
+      },
+      {
+        "start_time": "72.000000",
+        "end_time": "84.000000",
+        "tags": {
+          "title": "Weeping willow · Leaves"
+        }
+      },
+      {
+        "start_time": "84.000000",
+        "end_time": "96.000000",
+        "tags": {
+          "title": "Weeping willow · Crown"
+        }
+      },
+      {
+        "start_time": "96.000000",
+        "end_time": "104.000000",
+        "tags": {
+          "title": "English oak · Storm"
+        }
+      },
+      {
+        "start_time": "104.000000",
+        "end_time": "112.000000",
+        "tags": {
+          "title": "Silver birch · Storm"
+        }
+      },
+      {
+        "start_time": "112.000000",
+        "end_time": "120.000000",
+        "tags": {
+          "title": "Weeping willow · Storm"
+        }
+      },
+      {
+        "start_time": "120.000000",
+        "end_time": "128.000000",
+        "tags": {
+          "title": "Red maple · Storm"
+        }
+      }
+    ],
+    "maxTimeError": 3e-7
+  },
+  "standalone": {
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 3840,
+        "height": 2160,
+        "color_space": "bt709",
+        "color_transfer": "bt709",
+        "color_primaries": "bt709",
+        "r_frame_rate": "60/1",
+        "duration": "32.000000",
+        "nb_frames": "1920"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "48000",
+        "channels": 2,
+        "r_frame_rate": "0/0",
+        "duration": "32.000000",
+        "nb_frames": "1501"
+      },
+      {
+        "codec_name": "bin_data",
+        "codec_type": "data",
+        "r_frame_rate": "0/0",
+        "duration": "32.000000",
+        "nb_frames": "4"
+      }
+    ],
+    "chapters": [
+      {
+        "start_time": "0.000000",
+        "end_time": "8.000000",
+        "tags": {
+          "title": "English oak · Storm"
+        }
+      },
+      {
+        "start_time": "8.000000",
+        "end_time": "16.000000",
+        "tags": {
+          "title": "Silver birch · Storm"
+        }
+      },
+      {
+        "start_time": "16.000000",
+        "end_time": "24.000000",
+        "tags": {
+          "title": "Weeping willow · Storm"
+        }
+      },
+      {
+        "start_time": "24.000000",
+        "end_time": "32.000000",
+        "tags": {
+          "title": "Red maple · Storm"
+        }
+      }
+    ],
+    "maxTimeError": 3e-7
+  },
+  "identicalStormPackets": 1920,
+  "decoded": 7680,
+  "distinct": 7680,
+  "analysisSize": [
+    256,
+    144
+  ],
+  "takes": [
+    {
+      "start": 0,
+      "end": 12,
+      "title": "Red maple · Crown",
+      "minLuma": 95.6835395,
+      "maxLuma": 119.3250326,
+      "peakStep": 1.4595269,
+      "peakFrame": 493,
+      "cutStep": null,
+      "medianStep": 0.4868978,
+      "p95Step": 1.217475
+    },
+    {
+      "start": 12,
+      "end": 24,
+      "title": "Red maple · Leaves",
+      "minLuma": 92.5263129,
+      "maxLuma": 124.3770888,
+      "peakStep": 8.2250977,
+      "peakFrame": 1104,
+      "cutStep": 35.0025228,
+      "medianStep": 2.3466526,
+      "p95Step": 7.0630154
+    },
+    {
+      "start": 24,
+      "end": 36,
+      "title": "Silver birch · Leaves",
+      "minLuma": 85.5964898,
+      "maxLuma": 114.6445584,
+      "peakStep": 3.9258626,
+      "peakFrame": 1547,
+      "cutStep": 46.4122179,
+      "medianStep": 1.3327908,
+      "p95Step": 3.1032715
+    },
+    {
+      "start": 36,
+      "end": 48,
+      "title": "Silver birch · Crown",
+      "minLuma": 94.7438151,
+      "maxLuma": 141.0021973,
+      "peakStep": 0.5332574,
+      "peakFrame": 2760,
+      "cutStep": 26.5688205,
+      "medianStep": 0.3624946,
+      "p95Step": 0.4607476
+    },
+    {
+      "start": 48,
+      "end": 60,
+      "title": "English oak · Crown",
+      "minLuma": 104.6146105,
+      "maxLuma": 132.7405328,
+      "peakStep": 1.1210124,
+      "peakFrame": 3360,
+      "cutStep": 24.4644097,
+      "medianStep": 0.5456,
+      "p95Step": 0.9011502
+    },
+    {
+      "start": 60,
+      "end": 72,
+      "title": "English oak · Leaves",
+      "minLuma": 92.6440972,
+      "maxLuma": 110.5311686,
+      "peakStep": 7.4302843,
+      "peakFrame": 4057,
+      "cutStep": 45.9107802,
+      "medianStep": 2.4235569,
+      "p95Step": 5.229872
+    },
+    {
+      "start": 72,
+      "end": 84,
+      "title": "Weeping willow · Leaves",
+      "minLuma": 91.8674045,
+      "maxLuma": 108.859158,
+      "peakStep": 9.3430176,
+      "peakFrame": 4585,
+      "cutStep": 41.9313151,
+      "medianStep": 3.1931424,
+      "p95Step": 7.5385742
+    },
+    {
+      "start": 84,
+      "end": 96,
+      "title": "Weeping willow · Crown",
+      "minLuma": 94.2169596,
+      "maxLuma": 127.5854221,
+      "peakStep": 1.3419325,
+      "peakFrame": 5520,
+      "cutStep": 25.1800944,
+      "medianStep": 0.5714518,
+      "p95Step": 1.0928277
+    },
+    {
+      "start": 96,
+      "end": 104,
+      "title": "English oak · Storm",
+      "minLuma": 98.7126465,
+      "maxLuma": 112.4705675,
+      "peakStep": 1.2446018,
+      "peakFrame": 6000,
+      "cutStep": 45.3538683,
+      "medianStep": 0.4166938,
+      "p95Step": 0.9700521
+    },
+    {
+      "start": 104,
+      "end": 112,
+      "title": "Silver birch · Storm",
+      "minLuma": 89.7090929,
+      "maxLuma": 101.4179145,
+      "peakStep": 0.6895345,
+      "peakFrame": 6524,
+      "cutStep": 24.5346408,
+      "medianStep": 0.2055664,
+      "p95Step": 0.5849881
+    },
+    {
+      "start": 112,
+      "end": 120,
+      "title": "Weeping willow · Storm",
+      "minLuma": 90.5577799,
+      "maxLuma": 97.9078505,
+      "peakStep": 1.1512587,
+      "peakFrame": 6960,
+      "cutStep": 22.3848199,
+      "medianStep": 0.4484863,
+      "p95Step": 0.9721408
+    },
+    {
+      "start": 120,
+      "end": 128,
+      "title": "Red maple · Storm",
+      "minLuma": 85.035319,
+      "maxLuma": 97.8927138,
+      "peakStep": 1.4632433,
+      "peakFrame": 7485,
+      "cutStep": 25.9407281,
+      "medianStep": 0.411594,
+      "p95Step": 1.2542046
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "width": 3840,
+  "height": 2160,
+  "fps": 60,
+  "frames": 840,
+  "shots": [
+    {
+      "species": "maple",
+      "maxTip": 0.868846,
+      "maxArm": 0.248246,
+      "maxMoment": 136407.542074,
+      "take": 0,
+      "leaves": 42438,
+      "firstFrame": 0,
+      "fov": 32,
+      "yawStart": 75.815699,
+      "yawEnd": 148.034336,
+      "minFocus": 8.422048,
+      "maxFocus": 22.604242,
+      "minEyeToTip": 4.749591,
+      "minSpeed": 10.27399,
+      "maxSpeed": 16.801699,
+      "quietSeconds": 0,
+      "minInFrame": 32736,
+      "maxInFrame": 42438,
+      "maxCameraTranslation": 0.09292,
+      "maxCameraDegrees": 0.150001,
+      "arcLength": 36.47763,
+      "minPixelsPerMm": 0.166624,
+      "maxPixelsPerMm": 0.447208,
+      "trunkTravelZ": 0.100719,
+      "meanSpeed": 13.159177,
+      "margin": -1.247083,
+      "sunInFrame": 726,
+      "thinnest": 410
+    }
+  ]
+}

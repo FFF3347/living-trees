@@ -1,0 +1,121 @@
+{
+  "film": {
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 3840,
+        "height": 2160,
+        "color_space": "bt709",
+        "color_transfer": "bt709",
+        "color_primaries": "bt709",
+        "r_frame_rate": "60/1",
+        "duration": "22.000000",
+        "nb_frames": "1320"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "48000",
+        "channels": 2,
+        "r_frame_rate": "0/0",
+        "duration": "22.000000",
+        "nb_frames": "1033"
+      },
+      {
+        "codec_name": "bin_data",
+        "codec_type": "data",
+        "r_frame_rate": "0/0",
+        "duration": "22.000000",
+        "nb_frames": "4"
+      }
+    ],
+    "chapters": [
+      {
+        "start_time": "0.000000",
+        "end_time": "5.500000",
+        "tags": {
+          "title": "Red maple · Breeze"
+        }
+      },
+      {
+        "start_time": "5.500000",
+        "end_time": "11.000000",
+        "tags": {
+          "title": "English oak · Breeze"
+        }
+      },
+      {
+        "start_time": "11.000000",
+        "end_time": "16.500000",
+        "tags": {
+          "title": "Silver birch · Breeze"
+        }
+      },
+      {
+        "start_time": "16.500000",
+        "end_time": "22.000000",
+        "tags": {
+          "title": "Weeping willow · Breeze"
+        }
+      }
+    ],
+    "maxTimeError": 3e-7
+  },
+  "decoded": 1320,
+  "distinct": 1320,
+  "analysisSize": [
+    256,
+    144
+  ],
+  "takes": [
+    {
+      "start": 0,
+      "end": 5.5,
+      "title": "Red maple · Breeze",
+      "minLuma": 107.3670247,
+      "maxLuma": 131.4594184,
+      "peakStep": 1.7720269,
+      "peakFrame": 120,
+      "cutStep": null,
+      "medianStep": 1.0003255,
+      "p95Step": 1.4399414
+    },
+    {
+      "start": 5.5,
+      "end": 11,
+      "title": "English oak · Breeze",
+      "minLuma": 92.7697754,
+      "maxLuma": 104.4133572,
+      "peakStep": 1.8739421,
+      "peakFrame": 450,
+      "cutStep": 7.7827148,
+      "medianStep": 1.2466905,
+      "p95Step": 1.638048
+    },
+    {
+      "start": 11,
+      "end": 16.5,
+      "title": "Silver birch · Breeze",
+      "minLuma": 95.4803331,
+      "maxLuma": 104.3700358,
+      "peakStep": 0.4958496,
+      "peakFrame": 900,
+      "cutStep": 6.6378038,
+      "medianStep": 0.3231879,
+      "p95Step": 0.4685601
+    },
+    {
+      "start": 16.5,
+      "end": 22,
+      "title": "Weeping willow · Breeze",
+      "minLuma": 91.4810113,
+      "maxLuma": 103.0323079,
+      "peakStep": 1.7267795,
+      "peakFrame": 1170,
+      "cutStep": 13.9521756,
+      "medianStep": 1.1767849,
+      "p95Step": 1.6689182
+    }
+  ]
+}

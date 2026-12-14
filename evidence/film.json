@@ -1,0 +1,30 @@
+{
+  "streams": [
+    {
+      "codec_name": "h264",
+      "width": 1920,
+      "height": 1080,
+      "color_space": "bt709",
+      "color_transfer": "bt709",
+      "color_primaries": "bt709",
+      "r_frame_rate": "60/1",
+      "duration": "30.000000",
+      "nb_frames": "1800"
+    },
+    {
+      "codec_name": "aac",
+      "sample_rate": "48000",
+      "channels": 2,
+      "r_frame_rate": "0/0",
+      "duration": "30.000000",
+      "nb_frames": "1408"
+    }
+  ],
+  "frames": 1800,
+  "adjacent": 0,
+  "distinct": 1800,
+  "minLuma": 75.6633,
+  "maxLuma": 184.785,
+  "peakDifference": 20.2453,
+  "peakFrame": 675
+}

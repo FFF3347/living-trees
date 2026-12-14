@@ -1,0 +1,60 @@
+
+> living-forest@1.0.0 test
+> node --test tests/*.test.js
+
+480 leaves, 2311 finite disk tests, 285 contacts, no misses.
+42438 leaves, 284143 tests, 11935 contacts, 6625 blades adjusted, 7865 original pairs separated.
+✔ Finite oriented disks have chord, radial and plane separation checks (4.588625ms)
+✔ The spatial hash finds exactly the same blade pairs as exhaustive search (244.48375ms)
+✔ Two coplanar blades rotate apart with their pivots fixed as the branch moves (0.66375ms)
+✔ A full seeded crown responds to local collisions. Rotations and leaf counts stay bounded. (16197.141792ms)
+✔ All species expose an inspectable twig and make bounded contact corrections (37553.077625ms)
+{
+  hits: 414,
+  post: 0,
+  min: 0.0015911152000566305,
+  max: 0.00750604813334543,
+  maxError: 2.4022927855417496e-14
+}
+✔ Contact film tracks actual shared lamina points before and after correction (24240.364375ms)
+✔ Finite capsule contact handles endpoints, parallel spans, crossings and tangency (1.010792ms)
+✔ A moving tether stays attached, clears the trunk and registers real impacts on every species (12739.671958ms)
+✔ The sleeve detaches during juvenile growth and remounts on the same span (541.495208ms)
+✔ The load affects bending at the support and the root (2667.8685ms)
+✔ Internal contact forces cancel at the root and are active during a gust (2079.980709ms)
+✔ The demo plants 10,000 stems, including all four species, with conservative rock clearance (745.890333ms)
+✔ Recover surface elevations from actual tile triangles, including both diagonals and edges (96.66975ms)
+✔ Pinned roots in the valley — slope (62.36575ms)
+✔ Pinned roots in the valley — hollow (1.366959ms)
+✔ Pinned roots in the valley — tile boundary (1.855708ms)
+✔ Sphere contact follows the slope normal and shoot constraints inherit the optional surface (554.832041ms)
+✔ Seed, density, exclusion, chronological rewind and cleanup (67.084959ms)
+✔ Wind front propagates, shelters downwind, rings down and has identical trunk phase at every LOD (2.080375ms)
+✔ Opposite paired maple buds and alternate buds share the transported branch frame (1662.560167ms)
+✔ Upstream crowding changes the local wind. Gravity and flow act independently. (1.612583ms)
+✔ Angular feedback has a per-step rate limit while wind continues at display rate (0.548ms)
+✔ The background solver receives the phase, orientation, shelter and gravity of every blade (7.505542ms)
+✔ A displayed-pose snapshot searches every deformed blade, including new crossings (23582.914666ms)
+✔ Study has eleven shots, with 70 leaf frames and no test load (2103.91125ms)
+✔ Study shows only separated meshes throughout the paired closeup (16785.260834ms)
+✔ Same maple topology, shared bearing, distinct speed and stress histories (15896.2175ms)
+✔ Beam section obeys fourth and third power laws. Drag is signed and quadratic. (1.152166ms)
+✔ A seed reproduces geometry independently of the wind. (1242.262958ms)
+✔ Without loads or initial momentum the reference configuration is an equilibrium. (1573.444834ms)
+✔ Root moment equals the sum of independent gravity torques, including leaf mass. (444.990791ms)
+✔ Removing foliage reduces both weight and initial wind force. (290.026417ms)
+✔ A stiffer tree at low wind bends less. Heading reverses horizontal load. (5290.515208ms)
+✔ A moving pulse bends a still canopy, then damped motion decays. (6856.477417ms)
+✔ A larger damping ratio attenuates free motion. (1514.175ms)
+✔ Growth creates shoots in parent order and conserves each segment length. (972.036167ms)
+✔ A fixed step gives matching trajectories for 30 Hz and 60 Hz callers. (922.687125ms)
+✔ All species remain finite under severe loading and enforce the angular bound. (5361.573209ms)
+✔ Parameters are range checked atomically. (56.394292ms)
+ℹ tests 39
+ℹ suites 0
+ℹ pass 39
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 55279.351667

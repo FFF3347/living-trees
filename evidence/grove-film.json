@@ -1,0 +1,140 @@
+{
+  "film": {
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 3840,
+        "height": 2160,
+        "color_space": "bt709",
+        "color_transfer": "bt709",
+        "color_primaries": "bt709",
+        "r_frame_rate": "60/1",
+        "duration": "34.000000",
+        "nb_frames": "2040"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "48000",
+        "channels": 2,
+        "r_frame_rate": "0/0",
+        "duration": "34.000000",
+        "nb_frames": "1595"
+      },
+      {
+        "codec_name": "bin_data",
+        "codec_type": "data",
+        "r_frame_rate": "0/0",
+        "duration": "34.000000",
+        "nb_frames": "5"
+      }
+    ],
+    "chapters": [
+      {
+        "start_time": "0.000000",
+        "end_time": "7.000000",
+        "tags": {
+          "title": "Red maple · Grove"
+        }
+      },
+      {
+        "start_time": "7.000000",
+        "end_time": "13.000000",
+        "tags": {
+          "title": "Red maple · Leaf mechanics"
+        }
+      },
+      {
+        "start_time": "13.000000",
+        "end_time": "20.000000",
+        "tags": {
+          "title": "English oak · Grove"
+        }
+      },
+      {
+        "start_time": "20.000000",
+        "end_time": "27.000000",
+        "tags": {
+          "title": "Silver birch · Grove"
+        }
+      },
+      {
+        "start_time": "27.000000",
+        "end_time": "34.000000",
+        "tags": {
+          "title": "Weeping willow · Grove"
+        }
+      }
+    ],
+    "maxTimeError": 3e-7
+  },
+  "decoded": 2040,
+  "distinct": 2040,
+  "analysisSize": [
+    256,
+    144
+  ],
+  "takes": [
+    {
+      "start": 0,
+      "end": 7,
+      "title": "Red maple · Grove",
+      "minLuma": 102.9059516,
+      "maxLuma": 129.0164931,
+      "peakStep": 5.4814182,
+      "peakFrame": 174,
+      "cutStep": null,
+      "medianStep": 2.3409017,
+      "p95Step": 5.2644314
+    },
+    {
+      "start": 7,
+      "end": 13,
+      "title": "Red maple · Leaf mechanics",
+      "minLuma": 10.0760634,
+      "maxLuma": 24.9122993,
+      "peakStep": 1.9956055,
+      "peakFrame": 478,
+      "cutStep": 94.1983236,
+      "medianStep": 0.8564724,
+      "p95Step": 1.7027181
+    },
+    {
+      "start": 13,
+      "end": 20,
+      "title": "English oak · Grove",
+      "minLuma": 97.6068522,
+      "maxLuma": 125.2004666,
+      "peakStep": 5.3951552,
+      "peakFrame": 1020,
+      "cutStep": 89.6981608,
+      "medianStep": 2.6707628,
+      "p95Step": 4.967258
+    },
+    {
+      "start": 20,
+      "end": 27,
+      "title": "Silver birch · Grove",
+      "minLuma": 113.7542318,
+      "maxLuma": 139.3353407,
+      "peakStep": 2.6819119,
+      "peakFrame": 1440,
+      "cutStep": 34.5768229,
+      "medianStep": 1.4249132,
+      "p95Step": 2.3659125
+    },
+    {
+      "start": 27,
+      "end": 34,
+      "title": "Weeping willow · Grove",
+      "minLuma": 84.9074164,
+      "maxLuma": 121.7565918,
+      "peakStep": 8.5996636,
+      "peakFrame": 1684,
+      "cutStep": 41.7543132,
+      "medianStep": 4.5092502,
+      "p95Step": 8.4260254
+    }
+  ]
+}

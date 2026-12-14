@@ -1,0 +1,9 @@
+{
+  "name": "living-forest-on-a-hill",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "living-forest": "file:../..",
+    "three": "0.171.0"
+  }
+}

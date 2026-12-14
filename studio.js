@@ -22,16 +22,26 @@ export function studio(scene,small=false) {
   const floor=new T.Mesh(plane.geometry,new T.MeshBasicMaterial({color:0xedece8}));
   floor.position.y=-.012;
   scene.add(floor);
+  const contact={value:null},coverage={value:0};
   const shade=new T.Mesh(new T.PlaneGeometry(18,18).rotateX(-Math.PI/2),new T.ShaderMaterial({
-    transparent:true,depthWrite:false,
+    transparent:true,depthWrite:false,uniforms:{contact,coverage},
     vertexShader:`varying vec2 p; void main(){p=position.xz;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-    fragmentShader:`varying vec2 p; void main(){
+    fragmentShader:`varying vec2 p;
+    uniform sampler2D contact;
+    uniform float coverage;
+    void main(){
       float d=length(p);
-      gl_FragColor=vec4(.065,.052,.04,.39*exp(-1.1*d*d)+.16*exp(-.22*d*d)+.062*exp(-.041*d*d));
+      float foot=coverage*texture2D(contact,vec2(.5)+p*.25).r;
+      float ambient=.39*exp(-1.1*d*d)+.16*exp(-.22*d*d)+.062*exp(-.041*d*d);
+      gl_FragColor=vec4(.016,.013,.01,mix(ambient,.98,foot));
       #include <colorspace_fragment>
     }`
   }));
   shade.renderOrder=1;
   scene.add(shade);
-  return (camera,sim)=>{shade.scale.setScalar(.20+.80*sim.settings.age);};
+  return (camera,sim,view)=>{
+    contact.value=view?.rootContact??null;
+    coverage.value=contact.value?1:0;
+    shade.scale.setScalar(contact.value?sim.nodes[0].thickness:.20+.80*sim.settings.age);
+  };
 }

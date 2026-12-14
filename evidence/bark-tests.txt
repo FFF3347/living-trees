@@ -1,0 +1,85 @@
+
+> living-forest@1.7.0 test
+> node --test tests/*.test.js
+
+480 leaves, 2311 finite disk tests, 285 contacts, no misses.
+42438 leaves, 284143 tests, 11935 contacts, 6625 blades adjusted, 7865 original pairs separated.
+✔ Finite oriented disks have chord, radial and plane separation checks (0.978709ms)
+✔ The spatial hash finds exactly the same blade pairs as exhaustive search (11.797708ms)
+✔ Two coplanar blades rotate apart with their pivots fixed as the branch moves (0.495334ms)
+✔ A full seeded crown responds to local collisions. Rotations and leaf counts stay bounded. (4094.831125ms)
+✔ All species expose an inspectable twig and make bounded contact corrections (15327.775083ms)
+✔ Branch 572 retains the original leaf ID, wind phase and holes (4666.876709ms)
+✔ Real contours reduce crossings under the same gust and preserve the unmodified control (7574.247334ms)
+✔ A contact history is deterministic, and friction changes relative movement (13271.694042ms)
+✔ Invalid selections fail before allocating a view (46.300708ms)
+✔ The edge shot stays responsive through the fourth gust without a hinge kick or a crossing (9693.983417ms)
+✔ Tighter bounds around opaque regions preserve the response of the full triangle search (2026.152ms)
+{
+  hits: 414,
+  post: 0,
+  min: 0.0015911152000566305,
+  max: 0.00750604813334543,
+  maxError: 2.4022927855417496e-14
+}
+✔ Contact film tracks actual shared lamina points before and after correction (6123.566416ms)
+✔ Finite capsule contact handles endpoints, parallel spans, crossings and tangency (0.693291ms)
+✔ A moving tether stays attached, clears the trunk and registers real impacts on every species (3575.852709ms)
+✔ The sleeve detaches during juvenile growth and remounts on the same span (187.353916ms)
+✔ The load affects bending at the support and the root (931.589625ms)
+✔ Internal contact forces cancel at the root and are active during a gust (456.927ms)
+✔ A full crown keeps its original leaves and transfers precise contact between neighbourhoods (18842.582458ms)
+✔ Invalid full crown options fail before allocating a renderer (0.529833ms)
+✔ Continuous camera motion and matching loop tangents in both orientations (3.991583ms)
+✔ The opening shot clears every woody span on the animated default tree (4279.98325ms)
+✔ The demo plants 10,000 stems, including all four species, with conservative rock clearance (62.623ms)
+✔ Recover surface elevations from actual tile triangles, including both diagonals and edges (38.02125ms)
+✔ Pinned roots in the valley — slope (4.374875ms)
+✔ Pinned roots in the valley — hollow (1.0875ms)
+✔ Pinned roots in the valley — tile boundary (1.236375ms)
+✔ Sphere contact follows the slope normal and shoot constraints inherit the optional surface (200.174ms)
+✔ Seed, density, exclusion, chronological rewind and cleanup (48.260708ms)
+✔ Wind front propagates, shelters downwind, rings down and has identical trunk phase at every LOD (1.905917ms)
+✔ Weather runs at the mechanical clock, including pulse launches between display frames (638.277625ms)
+✔ The original maple and all sixteen additional silhouettes have stable contact masks (613.178875ms)
+✔ The wind flight joins its loop exactly and keeps the lens outside the main stem (3239.380584ms)
+✔ The public API runs the original full maple through the macro and wide shots (3354.500792ms)
+✔ A planted tree follows the exact triangle surface in world space and rejects rocks (255.339625ms)
+✔ Material detail preserves the four original cutout and contact masks per species (89.375958ms)
+✔ Full-screen and legacy macro shots retain native detail within the UHD budget (0.80525ms)
+✔ Opposite paired maple buds and alternate buds share the transported branch frame (199.141959ms)
+✔ Upstream crowding changes the local wind. Gravity and flow act independently. (0.543917ms)
+✔ Angular feedback has a per-step rate limit while wind continues at display rate (0.415583ms)
+✔ The background solver receives the phase, orientation, shelter and gravity of every blade (2.71875ms)
+✔ A displayed-pose snapshot searches every deformed blade, including new crossings (8248.78075ms)
+✔ The stem wraps, stays attached to the foot and uses only original joints (164.026375ms)
+✔ Physical displacement is periodic, deterministic and leaves a pinned vertex alone (0.973792ms)
+✔ Engraved maple on bank stays seated after growth and rewind (167.059875ms)
+✔ Engraved maple on hollow stays seated after growth and rewind (145.638792ms)
+✔ Engraved maple on four tiles stays seated after growth and rewind (345.010792ms)
+✔ Contact mask is anchored to the same seed and fades to zero beyond the foot (206.229584ms)
+✔ The 30 s relief dolly is continuous and stays above the surface (32.050958ms)
+✔ The bundled scan matches the image files attributed in the asset notice (50.472042ms)
+✔ Study has eleven shots, with 70 leaf frames and no test load (253.808959ms)
+✔ Study shows only separated meshes throughout the paired closeup (4860.058708ms)
+✔ Same maple topology, shared bearing, distinct speed and stress histories (6785.097542ms)
+✔ Beam section obeys fourth and third power laws. Drag is signed and quadratic. (0.522291ms)
+✔ A seed reproduces geometry independently of the wind. (154.144ms)
+✔ Without loads or initial momentum the reference configuration is an equilibrium. (156.743125ms)
+✔ Root moment equals the sum of independent gravity torques, including leaf mass. (21.486041ms)
+✔ Removing foliage reduces both weight and initial wind force. (24.511542ms)
+✔ A stiffer tree at low wind bends less. Heading reverses horizontal load. (1530.492292ms)
+✔ A moving pulse bends a still canopy, then damped motion decays. (2035.941333ms)
+✔ A larger damping ratio attenuates free motion. (512.981833ms)
+✔ Growth creates shoots in parent order and conserves each segment length. (306.632125ms)
+✔ A fixed step gives matching trajectories for 30 Hz and 60 Hz callers. (513.751167ms)
+✔ All species remain finite under severe loading and enforce the angular bound. (2593.110334ms)
+✔ Parameters are range checked atomically. (78.691208ms)
+ℹ tests 64
+ℹ suites 0
+ℹ pass 64
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 37474.320209

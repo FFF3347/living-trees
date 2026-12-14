@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Living Forest — First light</title>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js","living-forest":"./forest/index.js"}}</script>
+<style>
+* {box-sizing:border-box}
+body {margin:0;background:#172726;color:ivory;font:12px ui-monospace,SFMono-Regular,monospace;overflow:hidden}
+canvas {display:block;width:100vw;height:100dvh;cursor:grab;touch-action:none}
+canvas:active {cursor:grabbing}
+nav {position:fixed;bottom:24px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:13px;padding:9px 14px;background:#0b1819a8;backdrop-filter:blur(12px);border-radius:8px;border:1px solid #eeddb82e;white-space:nowrap}
+button {color:inherit;background:none;border:0;cursor:pointer;font:inherit;padding:5px 2px}
+button:hover {color:#ffce7a}
+input {width:clamp(74px,16vw,220px);height:3px;accent-color:#f7d69d;cursor:pointer;margin:0}
+output {min-width:6ch}
+#hide {font-size:15px;opacity:.7}
+#hint,#info {position:fixed;text-shadow:0 1px 6px #060d0c,0 0 20px #151c14;pointer-events:none;
+transition:opacity .6s;bottom:88px;text-align:center;left:0;width:100%}
+#info {bottom:auto;top:28px}
+#load {position:fixed;inset:0;display:grid;place-items:center;letter-spacing:.18em;pointer-events:none}
+[hidden],.hidden nav,.hidden #hint,.hidden #info {display:none!important}
+@media(max-width:540px){nav{bottom:16px;gap:8px;padding:7px 9px}#hint{bottom:70px;font-size:10px}#hide{font-size:12px}}
+</style>
+</head>
+<body>
+<canvas id="world" aria-label="Living Forest. Click for wind, drag to look around, wheel to zoom."></canvas>
+<div id="load">FIRST LIGHT</div>
+<div id="info" role="status"></div>
+<div id="hint">Click for wind · Drag to explore · H to hide</div>
+<nav aria-label="Forest controls">
+<button id="play" title="Play the flight again (R)">↻ Flight</button>
+<button id="pause" title="Pause or resume (Space)">Ⅱ</button>
+<input id="age" type="range" min="0" max="100" value="100" aria-label="Year">
+<output id="year" for="age">100 yr</output>
+<button id="hide" title="Hide controls (H). Double tap to show." aria-label="Hide controls">×</button>
+</nav>
+<script type="module" src="./valley/main.js"></script>
+</body></html>

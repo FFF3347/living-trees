@@ -1,4 +1,130 @@
-# Living Trees
+# Living Forest
+
+A Three.js library and WebGL 2 studio for watching trees move in the wind. Follow a gust through a red maple, an English oak, a silver birch and a weeping willow, or isolate two leaves and inspect their contact in slow motion.
+
+**[Grow a tree over 100 years](https://living-forest.vercel.app/)** · [Watch four crowns in the breeze](https://living-forest.vercel.app/forest.html?flight=drift) · [See two leaves collide](https://living-forest.vercel.app/lamina.html)
+
+In **Growth**, choose a species, drag the year or press Space to pause. Wind keeps moving the leaves while the year is held. Press play at year 100 to start again. **Bare** reveals the branching pattern. **Explore** hands you the camera. The 15-second study compresses an illustrative century. [How the sapling grows](FOREST.md#growth-playback) · [Checks](evidence/README.md#growth)
+
+![Red maple in the morning sun, rendered in WebGL 2](evidence/drift-maple.jpg)
+
+## Run locally
+
+```sh
+git clone https://github.com/lovisdotio/living-trees.git
+cd living-trees
+python3 -m http.server 8072 --bind 127.0.0.1
+```
+
+[Growth](http://127.0.0.1:8072/forest.html?flight=growth) · [Four trees](http://127.0.0.1:8072/forest.html?flight=drift) · [Leaf mechanics](http://127.0.0.1:8072/lamina.html) · [Original studio](http://127.0.0.1:8072/index.html) · [Valley](http://127.0.0.1:8072/population.html)
+
+The browser demos run directly from the checkout. To add trees to an existing Three.js scene, see the [library guide](FOREST.md) and the [minimal client](examples/minimal/). To run the Node tests, use `npm install` followed by `npm test`. The MP4 files and package archives mentioned below are local build outputs excluded from Git.
+
+## Research behind the simulation
+
+[Self-organizing tree models for image synthesis](https://wp.faculty.wmi.amu.edu.pl/Self.html) informed how shoots compete for light. [Windy Trees](https://geometry.stanford.edu/lgl_2024/papers/pnhbd-wtcsrfdtm-14/pnhbd-wtcsrfdtm-14.pdf) explores the interaction of tree structure and air flow. This implementation uses prescribed wind, branch springs and contact between folded blades. See [growth references](GROWTH.md) and [mechanics and limitations](#equations-and-scope).
+
+## Grove
+
+Each tree now has its own camera arc and bark relief from the root flare to the smaller branches. Select a name to study the wood in the same raking light. Press **B** for bare branches or **M** for the untextured relief.
+
+| [Red maple](forest.html?flight=relief&species=maple&lighting=studio) | [English oak](forest.html?flight=relief&species=oak&lighting=studio) |
+| --- | --- |
+| ![Maple bark](evidence/wood-maple.jpg) | ![Corky oak plates](evidence/wood-oak.jpg) |
+| [Silver birch](forest.html?flight=relief&species=birch&lighting=studio) | [Weeping willow](forest.html?flight=relief&species=willow&lighting=studio) |
+| ![Birch bark with dark horizontal pores](evidence/wood-birch.jpg) | ![Long willow furrows](evidence/wood-willow.jpg) |
+
+The new local film `dist/Living-Forest-Grove-4K60.mp4` follows the maple, six seconds of leaf mechanics, oak, birch and willow. It uses the same continuous breeze as Drift, with new framing for the three later trees and an instrumental score. [Reproduce the 34-second edit](evidence/README.md#grove) · [Inspect the geometry](FOREST.md#sculpted-wood)
+
+## Drift Study
+
+The full 34-second film is `dist/Living-Forest-Drift-Study-4K60.mp4`. It opens on a red maple. At 7 seconds the camera cuts to a [six-second study of two of its leaves](lamina.html). The film resumes with oak, birch and willow. [Timeline and film verification](evidence/README.md#drift-study)
+
+**[Drift](forest.html?flight=drift)** brings the Glint light to four moving crowns under passing clouds. Over 28 seconds the camera moves from a full maple into its red leaves, draws back through oak branches, moves close to a birch and leaves the hanging shoots of a willow. Only one tree is drawn at a time.
+
+Select [maple](forest.html?flight=drift&species=maple), [oak](forest.html?flight=drift&species=oak), [birch](forest.html?flight=drift&species=birch) or [willow](forest.html?flight=drift&species=willow) for a longer orbit. Choose **All trees** to resume the sequence. Hold the camera with Space, alternate skies with C, hide the controls with H or drag to take over.
+
+The local 4K60 film is `dist/Living-Forest-Drift-4K60.mp4`. [Camera and playback checks](evidence/README.md#drift) · [Use the library](FOREST.md)
+
+### Lamina
+
+![Two maple leaves in sliding contact, with blade camber, a magnified section and hinge angles](evidence/drift-lamina.jpg)
+
+**[Lamina](lamina.html)** isolates two leaves on the red maple for six seconds. Watch the folded triangles acquire their contours, veins and colour. The mint ring marks the point where the solver found contact. The side view and its enlarged section show when the edges touch, slide and separate. The two traces record the angle of each blade at its hinge.
+
+Select **Loop contact** to replay the approach and release at quarter speed. Drag the time slider, use the arrow keys to step, Space to pause and H to hide the controls. The earlier French film remains in `dist/Living-Forest-Lamina-4K60.mp4`. The English chapter shows a curved, denser surface with leaf shadows, centreline camber in millimetres and sliding contact. [Reproduce the shot](evidence/README.md#lamina) · [Read the surfaces in your own scene](FOREST.md#leaf-snapshots-and-cross-sections)
+
+### Glint
+
+**[Glint](forest.html?flight=glint)** opens on a red maple. As the camera arcs towards the leaves, it slows to let you see the wind travel from branch to branch. Shafts of sunlight and drifting pollen follow gaps in the moving crown. [Hold the camera near the leaves](forest.html?flight=glint&t=7&hold) or [start with clouds](forest.html?flight=glint&clouds). Press Space to hold or resume, C to switch skies and H to hide the controls. Select maple, oak, birch or willow from the tree menu.
+
+The local 14-second film `dist/Living-Forest-Glint-4K60.mp4` follows one maple in a single shot. [Measurements and film checks](evidence/README.md#glint) · [Use the lighting and wind in your scene](FOREST.md#backlight-and-pollen)
+
+### Sunlit
+
+**[Sunlit](forest.html?flight=sunlit)** brings the camera up to the leaves in a continuous breeze. The low sun comes through the gaps between the branches. [Start with clouds](forest.html?flight=sunlit&clouds). Press C to change the sky at any point, Space to hold the camera and H to hide the controls. Select an [oak](forest.html?flight=sunlit&species=oak), [birch](forest.html?flight=sunlit&species=birch), [willow](forest.html?flight=sunlit&species=willow) or [maple](forest.html?flight=sunlit&species=maple).
+
+The local 22-second films `dist/Living-Forest-Sunlit-4K60.mp4` and `dist/Living-Forest-Sunlit-Clouds-4K60.mp4` share the same camera, weather and stereo soundtrack. [Camera and rendering checks](evidence/README.md#sunlit) · [Optional clouds in your own scene](FOREST.md#clouds)
+
+### Breeze
+
+**[Breeze](forest.html?flight=breeze)** circles the tree in a continuous wind. The camera approaches the lower forks, then pulls back for the full crown. Choose an [oak](forest.html?flight=breeze&species=oak), [birch](forest.html?flight=breeze&species=birch), [willow](forest.html?flight=breeze&species=willow) or [maple](forest.html?flight=breeze&species=maple). Space holds the camera, S slows the movement and H hides the controls.
+
+The 22-second film `dist/Living-Forest-Breeze-4K60.mp4` follows the same turn across four trees. The [interactive flight](forest.html?flight=breeze) completes each lap on the selected species. [Camera, motion and timing](evidence/README.md#breeze)
+
+### Gale
+
+[The earlier Gale shot](forest.html?flight=gale) uses exaggerated trunk flexibility. The 18-second film `dist/Living-Forest-Gale-4K60.mp4` follows a maple, oak, birch and willow through two opposing gusts each. [Motion measurements and replay](evidence/README.md#gale)
+
+The library accepts `tree.configure({trunkFlex: 3})` to soften the trunk while leaving the root joint and branch springs unchanged. The default is 1. [API and install](FOREST.md)
+
+### Quartet
+
+[Red maple](forest.html?flight=orbit) · [Silver birch](forest.html?flight=orbit&species=birch) · [English oak](forest.html?flight=orbit&species=oak) · [Weeping willow](forest.html?flight=orbit&species=willow) · [Storm](forest.html?flight=storm&species=willow)
+
+**Quartet** follows four trees in a single 2 min 08 s film. Each has a 12-second orbit and a 12-second pass close to a spray of leaves. The last 32 seconds show all four crowns bending and recovering in a storm. The local 4K60 files are `dist/Living-Forest-Quartet-4K60.mp4` and `dist/Living-Forest-Squall-4K60.mp4`. The second file contains the storm alone.
+
+In [Orbit](forest.html?flight=orbit), choose a tree to start its two camera moves. Select Storm for the same tree in high wind, or Orbit to return. Press Space to hold the camera as the wind continues. Drag to take over, S for quarter speed and H to hide the controls. [Camera and film checks](evidence/README.md)
+
+### [Rustle](forest.html?flight=canopy)
+
+The 30-second shot follows the crown as the wind turns four times. Watch the outer leaves during the lull around five seconds. Small pockets of moving air travel through the tree, and individual blades flex and twist on their petioles. Space holds the view while the wind continues. Choose Leaves to inspect a single blade.
+
+The local film is `dist/Living-Forest-Rustle-4K60.mp4`. [Replay the earlier Crosswind motion](forest.html?flight=canopy&leafBreeze=0) with the same camera and gusts, or [inspect the motion measurements](evidence/README.md). The library exposes the new behaviour through `new TreeSimulation({leafBreeze: 1})` and `tree.configure({leafBreeze: 1})`.
+
+[Leaves in the wind](forest.html?flight=leaves) · [Weeping willow on a slope](forest.html?flight=leaves&species=willow&ground&slope&lighting=gold) · [Ground checks and film measurements](evidence/README.md)
+
+The earlier Folios shot follows a single moving maple leaf. Watch its folded triangles, cutout, veins and pigment, then follow it into the wind. Use the species menu to try the same shot on an English oak, silver birch or weeping willow. Ground follows the lowest willow spray. Space holds the shot, S slows the motion, H hides the controls. The local 4K film is `dist/Living-Forest-Folios-4K.mp4`.
+
+[First Sun](forest.html?flight=branches&lighting=dawn) · [Compare the seven lights on the same moving maple](forest.html?flight=branches&lighting=dawn&t=27&hold&lightsPanel) · [Use the light in another scene](FOREST.md#clear-sky-lighting)
+
+Press I to choose the light. Right-drag across the sky to aim the sun or moon. H hides the controls. The clear atmosphere, daylight colours and film curve come from Cloud Lab. Moving leaves and wood cast the shadows that shape the shafts. The local film is `dist/Living-Forest-First-Sun-4K.mp4`.
+
+[Follow a branch under studio lights](forest.html?flight=branches&lighting=studio) · [Compare seven views](evidence/branches.html) · [Read the growth studies](GROWTH.md)
+
+The branch camera follows the lowest scaffold branch from its collar to a leafy fork and pulls back to the entire maple. Press B to inspect the bare structure and M to remove the bark textures. The locally rendered film is `dist/Living-Forest-Branches-UHD.mp4`. The same curves and buds are part of the reusable `treeView` in `dist/living-forest-1.18.0.tgz`.
+
+[Study the wood under a raking light](forest.html?flight=relief). The camera follows the fissures to the first fork, descends into the roots and pulls back to the whole maple. Press M to strip the colour and fine normal maps off the wood. Drag to take over or press H for a clean frame. [Compare the same three camera positions before and after](evidence/relief.html).
+
+The local film `dist/Living-Forest-Relief-4K.mp4` follows the wood. `dist/Living-Forest-Relief-160mm.stl` is a closed, level-ended section of the lower stem in millimetres. The [bark photographs](forest/assets/README.md) are from Rob Tuytel and Poly Haven under CC0.
+
+[Follow the wind through an entire maple](forest.html?flight=wind). A 30-second shot starts on a leaf, passes a fork and rises over the crown. All 42,438 blades bend and twist on 6,088 moving spans. Up to 72 nearby blades share the detailed contact solver from the branch study. Drag to take over, click for a gust, press S for quarter speed or L to stay with a leaf. The new UHD render of that path is `dist/Living-Forest-Bark-4K.mp4`. The earlier `dist/Living-Forest-Crown-4K.mp4` is preserved.
+
+[Watch two maple leaves meet and release](branch.html?shot=dance). All 513 leaves of the branch respond to the wind. Drag to orbit, press S for quarter speed or use the period key to step one frame at a time. Press 3 to watch the tips slide past each other on a second pair. [Compare disks and flexible blades](branch.html?shot=side&compare) with a shared camera and wind.
+
+The local 4K60 film `dist/Living-Forest-Release-4K.mp4` follows the first pair. `dist/Living-Forest-Dance-4K.mp4` compares the second pair under the 1.4.0 surface solver on the left and 1.5.0 on the right. [See the measurements](evidence/README.md) for the gust at 9 seconds.
+
+[![Acer rubrum in the wind](evidence/gusts-leaf.jpg)](forest.html)
+
+The maple uses 16 distinct blade contours, with fine branching veins, patches of autumn pigment, curled teeth and small holes that cast through the shadow map. The [close view of the fork](evidence/relief.html) shows the wood passing into a branch collar. The camera renders directly at display density up to a UHD pixel budget. The previous 4K wind study remains in `dist/Living-Forest-Gusts-4K.mp4`.
+
+Explore opens the mechanics panel, where you can change species, scrub through 100 years of growth and inspect two contacting leaves. H hides the controls. [Start on the original 24-second camera path](forest.html?flight=classic).
+
+[JavaScript API](FOREST.md) · [TypeScript](forest/index.d.ts) · [Standalone example](examples/minimal/main.js) · [Tests and timings](evidence/README.md) · [Original studio](index.html)
+
+Serve the repository root over HTTP. The two studio pages include their browser modules locally. To run the tests, install the Three.js peer using `npm install` and run `npm test`. The earlier [population experiment](population.html) is separate and uses simplified foliage.
+
+## Living Trees
 
 An interactive WebGL 2 simulation of trees in the wind. Change the wind, turn a branch into a load test or zoom in to watch two leaves move around each other.
 
@@ -10,13 +136,7 @@ Both trees have the same 6,088 spans and 42,438 leaves. The wind on the right is
 
 ## Launch
 
-Serve this folder over HTTP and open the page in a browser with WebGL 2. The page uses ES modules and an import map. All runtime assets are local. No package install, API keys or remote requests are needed.
-
-```sh
-git clone https://github.com/lovisdotio/living-trees.git
-cd living-trees
-python3 -m http.server 8072 --bind 127.0.0.1
-```
+Follow the [local setup](#run-locally). The studio uses ES modules and an import map. All runtime assets are local.
 
 Open [the interactive tree](http://127.0.0.1:8072/index.html), [a leaf pair in wire view](http://127.0.0.1:8072/index.html?demo=pair&mode=wire), [a backlit leaf](http://127.0.0.1:8072/index.html?demo=leaf), [a contact demonstration](http://127.0.0.1:8072/index.html?demo=contact) or [the birch under load](http://127.0.0.1:8072/index.html?species=birch&mode=stress&gust=1).
 
@@ -83,7 +203,7 @@ Each segment exposes `parent`, `end`, `vector`, `frame`, `mass`, `force`, `momen
 3. Drag magnitude uses ½ρₐCᴅA u² with ρₐ = 1.225 kg/m³ and Cᴅ = 0.8. A height profile, sinusoidal gusts and a travelling Gaussian pulse vary the speed. A speed-dependent reduction in exposed foliage area mimics reconfiguration. The local field is prescribed. Foliage does not solve a fluid volume or a wind wake.
 4. Loads act at span midpoints. A pass from tips to root accumulates external force, lever-arm moments, subtree mass and scalar inertia via the parallel-axis rule. Perpendicular bending moment M acts on an angular spring with I = πr⁴/4, k = EI/L and c = 2ζ√(kJ). J is an approximation of subtree polar inertia.
 5. The local equation Jθ″ + cθ′ + kθ = M is integrated with a backward Euler spring and explicit external torque. Parent rotations are propagated through every descendant. The model bounds each local angle at 0.22 rad. Estimated outer-fibre stress uses σ = 4|M|/(πr³).
-6. Large woody axes through order two use a sweep along X and closest points on tapered segments. A compliant penalty responds to additional compression. Shared junctions and existing overlaps are treated as fused wood. Shoot tips receive a ground penalty. Leaf vertices are constrained above the studio floor.
+6. Large woody axes through order two use a sweep along X and closest points on tapered segments. A compliant penalty responds to additional compression. Shared junctions and existing overlaps are treated as fused wood. Ground contact redirects a loaded shoot while preserving its length, rotates its attached leaves and feeds a bounded force up the branch. Near the surface each blade spreads from its petiole and curls under load.
 7. The test weight is substepped at intervals no longer than 1/120 s. A projection loop enforces the tether and resolves sphere contact against moving tapered spans. An approximate tension and a capped contact reaction feed back into the wood solver. The ring marks genuine correction steps. The tether is a straight constraint with no independent collision mesh.
 8. Each petiole starts on the tapered support. A rest-pose search minimizes blade crowding and stalk crossings while keeping its insertion point fixed. A parallel-transported local frame follows the twig. Short terminal spurs carry proportionally smaller blades, from 78% to 100% of the preset linear scale. The separate nominal area used for tree drag remains a species-level estimate.
 9. The contact solver hashes oriented blade disks into a 3D grid and tests neighbouring cells. Disk radius is 40% of the smaller blade dimension. The solver tests opposing angular displacements for isolated contacts. In crowded clusters it evaluates up to seven candidate angles against the other local disks, including nearby disks that were initially clear. The lowest-cost response is rate limited. Rotations act about the distal end of the petiole. Blade contact does not add forces back into the wood solver.

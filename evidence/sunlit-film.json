@@ -1,0 +1,121 @@
+{
+  "film": {
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 3840,
+        "height": 2160,
+        "color_space": "bt709",
+        "color_transfer": "bt709",
+        "color_primaries": "bt709",
+        "r_frame_rate": "60/1",
+        "duration": "22.000000",
+        "nb_frames": "1320"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "48000",
+        "channels": 2,
+        "r_frame_rate": "0/0",
+        "duration": "22.000000",
+        "nb_frames": "1033"
+      },
+      {
+        "codec_name": "bin_data",
+        "codec_type": "data",
+        "r_frame_rate": "0/0",
+        "duration": "22.000000",
+        "nb_frames": "4"
+      }
+    ],
+    "chapters": [
+      {
+        "start_time": "0.000000",
+        "end_time": "5.500000",
+        "tags": {
+          "title": "Red maple · Sunlit"
+        }
+      },
+      {
+        "start_time": "5.500000",
+        "end_time": "11.000000",
+        "tags": {
+          "title": "English oak · Sunlit"
+        }
+      },
+      {
+        "start_time": "11.000000",
+        "end_time": "16.500000",
+        "tags": {
+          "title": "Silver birch · Sunlit"
+        }
+      },
+      {
+        "start_time": "16.500000",
+        "end_time": "22.000000",
+        "tags": {
+          "title": "Weeping willow · Sunlit"
+        }
+      }
+    ],
+    "maxTimeError": 3e-7
+  },
+  "decoded": 1320,
+  "distinct": 1320,
+  "analysisSize": [
+    256,
+    144
+  ],
+  "takes": [
+    {
+      "start": 0,
+      "end": 5.5,
+      "title": "Red maple · Sunlit",
+      "minLuma": 96.1578234,
+      "maxLuma": 119.4040527,
+      "peakStep": 4.5825467,
+      "peakFrame": 192,
+      "cutStep": null,
+      "medianStep": 1.9759386,
+      "p95Step": 4.524821
+    },
+    {
+      "start": 5.5,
+      "end": 11,
+      "title": "English oak · Sunlit",
+      "minLuma": 91.8990885,
+      "maxLuma": 116.0606283,
+      "peakStep": 4.6843533,
+      "peakFrame": 507,
+      "cutStep": 30.3573676,
+      "medianStep": 2.3666721,
+      "p95Step": 4.5445964
+    },
+    {
+      "start": 11,
+      "end": 16.5,
+      "title": "Silver birch · Sunlit",
+      "minLuma": 105.79324,
+      "maxLuma": 128.0193414,
+      "peakStep": 2.2699653,
+      "peakFrame": 900,
+      "cutStep": 29.348253,
+      "medianStep": 0.9669325,
+      "p95Step": 2.1044379
+    },
+    {
+      "start": 16.5,
+      "end": 22,
+      "title": "Weeping willow · Sunlit",
+      "minLuma": 92.6293132,
+      "maxLuma": 114.3130425,
+      "peakStep": 4.1708984,
+      "peakFrame": 1137,
+      "cutStep": 33.2674967,
+      "medianStep": 2.3458388,
+      "p95Step": 4.1000434
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+
+> living-forest@1.9.0 test
+> node --test tests/*.test.js
+
+480 leaves, 2311 finite disk tests, 285 contacts, no misses.
+42438 leaves, 284143 tests, 11935 contacts, 6625 blades adjusted, 7865 original pairs separated.
+✔ Finite oriented disks have chord, radial and plane separation checks (2.834125ms)
+✔ The spatial hash finds exactly the same blade pairs as exhaustive search (27.675875ms)
+✔ Two coplanar blades rotate apart with their pivots fixed as the branch moves (0.964292ms)
+✔ A full seeded crown responds to local collisions. Rotations and leaf counts stay bounded. (9259.350292ms)
+✔ All species expose an inspectable twig and make bounded contact corrections (9319.64075ms)
+✔ Branch 572 retains the original leaf ID, wind phase and holes (9342.787583ms)
+✔ Real contours reduce crossings under the same gust and preserve the unmodified control (5363.5395ms)
+✔ A contact history is deterministic, and friction changes relative movement (6104.399917ms)
+✔ Invalid selections fail before allocating a view (24.527959ms)
+✔ The edge shot stays responsive through the fourth gust without a hinge kick or a crossing (10950.046584ms)
+✔ Tighter bounds around opaque regions preserve the response of the full triangle search (2621.461583ms)
+{
+  hits: 414,
+  post: 0,
+  min: 0.0015911152000566305,
+  max: 0.00750604813334543,
+  maxError: 2.4022927855417496e-14
+}
+✔ Contact film tracks actual shared lamina points before and after correction (11008.364833ms)
+✔ Finite capsule contact handles endpoints, parallel spans, crossings and tangency (2.063084ms)
+✔ A moving tether stays attached, clears the trunk and registers real impacts on every species (7620.96525ms)
+✔ The sleeve detaches during juvenile growth and remounts on the same span (255.183958ms)
+✔ The load affects bending at the support and the root (1439.924583ms)
+✔ Internal contact forces cancel at the root and are active during a gust (485.091334ms)
+✔ A full crown keeps its original leaves and transfers precise contact between neighbourhoods (17989.4825ms)
+✔ Invalid full crown options fail before allocating a renderer (0.780584ms)
+✔ Continuous camera motion and matching loop tangents in both orientations (16.102292ms)
+✔ The opening shot clears every woody span on the animated default tree (8792.425125ms)
+✔ The demo plants 10,000 stems, including all four species, with conservative rock clearance (260.742375ms)
+✔ Recover surface elevations from actual tile triangles, including both diagonals and edges (60.935417ms)
+✔ Pinned roots in the valley — slope (6.603ms)
+✔ Pinned roots in the valley — hollow (2.148584ms)
+✔ Pinned roots in the valley — tile boundary (2.4225ms)
+✔ Sphere contact follows the slope normal and shoot constraints inherit the optional surface (372.393833ms)
+✔ Seed, density, exclusion, chronological rewind and cleanup (13.009625ms)
+✔ Wind front propagates, shelters downwind, rings down and has identical trunk phase at every LOD (44.387917ms)
+✔ Weather runs at the mechanical clock, including pulse launches between display frames (2833.44425ms)
+✔ The original maple and all sixteen additional silhouettes have stable contact masks (733.828833ms)
+✔ The wind flight joins its loop exactly and keeps the lens outside the main stem (5669.744208ms)
+✔ Woody curves keep every mechanical fork, with more freedom before the first lateral (111.896ms)
+✔ Growth planning depends on seed and resting structure, independent of the wind, age and camera (1007.474833ms)
+✔ Carved rings wrap, terminal leaders meet the parent, and every limb uses the correct pose pair (3198.356583ms)
+✔ Only the buried ends of 42,438 petioles move to the curved wood (5250.052792ms)
+✔ The branch shot is continuous for 30 seconds and clears the resting wood in both orientations (124.345583ms)
+✔ The public API runs the original full maple through the macro and wide shots (7573.123417ms)
+✔ A planted tree follows the exact triangle surface in world space and rejects rocks (495.135416ms)
+✔ Material detail preserves the four original cutout and contact masks per species (115.303583ms)
+✔ Full-screen and legacy macro shots retain native detail within the UHD budget (0.7595ms)
+✔ Opposite paired maple buds and alternate buds share the transported branch frame (1011.946708ms)
+✔ Upstream crowding changes the local wind. Gravity and flow act independently. (0.648875ms)
+✔ Angular feedback has a per-step rate limit while wind continues at display rate (0.558875ms)
+✔ The background solver receives the phase, orientation, shelter and gravity of every blade (6.940625ms)
+✔ A displayed-pose snapshot searches every deformed blade, including new crossings (11922.76275ms)
+✔ The stem wraps, stays attached to the foot and uses only original joints (766.472542ms)
+✔ Physical displacement is periodic, deterministic and leaves a pinned vertex alone (3.833542ms)
+✔ Engraved maple on bank stays seated after growth and rewind (939.5775ms)
+✔ Engraved maple on hollow stays seated after growth and rewind (424.820375ms)
+✔ Engraved maple on four tiles stays seated after growth and rewind (649.372208ms)
+✔ Contact mask is anchored to the same seed and fades to zero beyond the foot (263.211875ms)
+✔ The 30 s relief dolly is continuous and stays above the surface (25.235792ms)
+✔ The bundled scan matches the image files attributed in the asset notice (92.168875ms)
+✔ All seven Cloud Lab rigs use the original angles, direct light and sky terms (5.783125ms)
+✔ Control changes are atomic and independent across hosts. Positioning follows a translated tree. (3.101959ms)
+✔ A supplied ground material keeps its shader hook. Detaching a light releases its owned resources once. (1.83725ms)
+✔ Study has eleven shots, with 70 leaf frames and no test load (1257.183417ms)
+✔ Study shows only separated meshes throughout the paired closeup (8546.514125ms)
+✔ Same maple topology, shared bearing, distinct speed and stress histories (4557.965958ms)
+✔ Beam section obeys fourth and third power laws. Drag is signed and quadratic. (0.884875ms)
+✔ A seed reproduces geometry independently of the wind. (784.925625ms)
+✔ Without loads or initial momentum the reference configuration is an equilibrium. (617.001834ms)
+✔ Root moment equals the sum of independent gravity torques, including leaf mass. (145.947667ms)
+✔ Removing foliage reduces both weight and initial wind force. (119.538625ms)
+✔ A stiffer tree at low wind bends less. Heading reverses horizontal load. (2795.640125ms)
+✔ A moving pulse bends a still canopy, then damped motion decays. (3229.796083ms)
+✔ A larger damping ratio attenuates free motion. (972.929084ms)
+✔ Growth creates shoots in parent order and conserves each segment length. (351.539667ms)
+✔ A fixed step gives matching trajectories for 30 Hz and 60 Hz callers. (570.875791ms)
+✔ All species remain finite under severe loading and enforce the angular bound. (2677.771625ms)
+✔ Parameters are range checked atomically. (45.359084ms)
+ℹ tests 72
+ℹ suites 0
+ℹ pass 72
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 35232.623667

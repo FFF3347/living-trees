@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Living Forest · Trees in motion</title>
+  <meta name="description" content="Orbit the crown and watch the breeze pass through the leaves of a maple, oak, birch or weeping willow. An interactive WebGL study by Lovis Odin.">
+  <meta property="og:title" content="Living Forest · Lovis Odin">
+  <meta property="og:description" content="Grow four species over a century. Follow the wind through every branch and leaf.">
+  <meta property="og:image" content="/evidence/drift-maple.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#edece8">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23284136' d='M3 17Q1 4 22 2Q21 20 7 19L3 23L2 21L16 8Z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./flight.css">
+  <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+</head>
+<body>
+  <div id="loading" role="status"><span>Living Forest</span><small>Growing the tree…</small></div>
+  <canvas id="scene" aria-label="3D tree. Drag to orbit, scroll to zoom."></canvas>
+  <section id="light-tools" aria-label="Sky and light">
+    <button id="light-open" title="Lighting (I)" aria-expanded="false" aria-controls="light-body">
+      <i class="orb"></i><span>Lighting</span>
+      <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+    </button>
+    <div id="light-body" hidden>
+      <div class="light-head"><h2>Light</h2><button id="light-reset">Reset</button></div>
+      <div id="light-presets" role="group" aria-label="Lighting presets"></div>
+      <div id="light-tune">
+        <div class="light-head"><strong id="light-name"></strong><button id="light-aim" aria-pressed="false" title="Drag on the scene to aim the light">Place sun</button></div>
+        <div id="light-values"></div>
+        <p>Right-drag to move the light · H to hide</p>
+      </div>
+    </div>
+  </section>
+  <div id="flight" hidden role="region" aria-label="Camera flight">
+    <div id="flight-title"><span>Living Forest</span><i id="flight-kind"></i></div>
+    <div id="foliage-controls">
+      <select id="flight-species" aria-label="Tree species"></select>
+      <a id="growth-shot" href="?flight=growth" title="Watch this tree grow over 100 years" hidden>Growth</a>
+      <a id="wide-shot" href="?flight=breeze" hidden>Breeze</a>
+      <button id="cloud-toggle" hidden type="button" title="Compare skies without moving the camera (C)">Clouds</button>
+      <a id="weather-shot" href="?flight=storm" hidden>Storm</a>
+      <button id="ground" title="Follow the shoots at ground level" aria-pressed="false" hidden>Ground</button>
+    </div>
+    <div id="rail">
+      <button id="hold" aria-label="Pause camera" title="Pause camera (Space)">
+        <svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true"><path id="hold-icon" d="M5 4h3v12H5zm7 0h3v12h-3z"/></svg>
+      </button>
+      <div id="route">
+        <label for="time"><span id="time-name">Camera</span> <span id="flight-clock">00:00</span></label>
+        <input type="range" id="time" value="0" min="0" max="29.99" step="0.01" aria-label="Camera position in seconds">
+      </div>
+      <output id="wind-live" title="Quarter speed (S)" aria-live="off">0 m/s</output>
+      <a id="lamina-shot" href="./lamina.html" title="Mesh, motion and contact on two maple leaves">Contact</a>
+      <a id="leaf-shot" href="?flight=leaves" title="See a leaf take shape">Leaves</a>
+      <a id="wood-shot" href="?flight=relief" title="Explore the trunk in raking light">Bark</a>
+      <a id="branch-shot" href="?flight=branches" title="Follow the first limb into the crown">Branches</a>
+      <button id="bare" title="Hide leaves to inspect the wood (B)" aria-pressed="false" hidden>Bare</button>
+      <button id="material" title="Show the underlying wood without textures (M)" aria-pressed="false" hidden>Clay</button>
+      <button id="detail" title="Follow one leaf (L)">Leaf</button>
+      <button id="explore" title="Open studio (Esc)">Explore <svg viewBox="0 0 18 18" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 9h12m-5-5 5 5-5 5"/></svg></button>
+    </div>
+  </div>
+  <header>
+    <div class="mark"><svg width="19" height="19" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M5 19 18 4M7 15C1 9 7 3 20 2 20 16 12 19 7 15Z"/></svg> TREE MECHANICS</div>
+    <h1>Living Forest</h1>
+    <i id="latin"></i>
+  </header>
+  <aside id="panel">
+    <div class="panelHead"><label>Studio</label><span id="status">LIVE</span></div>
+    <select id="species" aria-label="Select tree species"></select>
+    <div class="tab"><button id="natural" aria-pressed="true">Natural</button><button id="wire" aria-pressed="false">Wire</button><button id="stress" aria-pressed="false">Stress</button></div>
+    <div class="checks">
+      <button id="contacts" aria-pressed="false">Contacts</button>
+      <button id="outline" aria-pressed="false">Black edge</button>
+    </div>
+    <div id="controls"></div>
+    <details id="loads"><summary>Mechanics</summary></details>
+    <button id="audit" title="Measure all blade intersections in a snapshot without pausing the simulation">Check surfaces</button>
+    <div id="auditReport" role="status" hidden></div>
+    <button id="tour" title="Start camera flight (F)"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><rect x="2" y="5" width="10" height="10" rx="2"/><path d="M12 9l6-3v8l-6-3"/></svg>Camera flight <span>F</span></button>
+    <button id="gust"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 8h10a3 3 0 1 0-3-3M1 12h18a3 3 0 1 0-3-3M5 16h9a3 3 0 1 1-3 3"/></svg>Send gust <span>+14 m/s</span></button>
+    <div class="inspect">
+      <button id="macro" aria-pressed="false" title="Inspect a leaf up close">Leaf detail</button>
+      <button id="strike" title="Hang a test mass and swing it toward the trunk">Swing mass</button>
+    </div>
+    <button id="pair" aria-pressed="false" title="Inspect a pair of interacting leaves">Inspect leaf contacts ↗</button>
+    <a class="branch-study" href="./branch.html?shot=side&amp;compare">Compare leaf collisions ↗</a>
+    <section>
+      <div><span>Base stress</span><strong id="root"></strong></div>
+      <canvas id="chart" width="500" height="95"></canvas>
+    </section>
+    <footer><button id="reset">Reset</button><button id="info">Model notes ↗</button></footer>
+  </aside>
+  <div id="legend" hidden> BENDING STRESS <div></div><small>0 <b>10</b>20+ MPa</small></div>
+  <div id="probe" hidden>
+    <b>Leaf contacts</b>
+    <small>Disk contacts <span id="paircount"></span></small>
+    <small>Disks apart <span id="separated"></span></small>
+    <small>Leaves adjusted <span id="adjusted"></span></small>
+    <small>Peak correction <span id="theta"></span></small>
+    <div id="rotation" hidden><span id="first"></span><span id="second"></span></div>
+    <div id="inspector" hidden><small id="edgeState"></small><button id="edge">Side view</button><button id="nextPair">Original pair</button></div>
+  </div>
+  <div id="dock">
+    <button class="tool" title="Pause or play simulation (Space)" aria-label="Pause" id="pause">Ⅱ</button>
+    <button class="tool" title="Orbit camera" aria-label="Orbit camera" id="orbit" aria-pressed="false">⟳</button>
+    <button class="tool" title="Frame this tree" aria-label="Frame tree" id="frame">⌖</button>
+    <button class="tool" title="Grow a different individual" aria-label="New seed" id="seed">⚄</button>
+    <div class="read"><strong id="height"></strong>HEIGHT</div>
+    <div class="read"><strong id="count"></strong>LEAVES</div>
+    <div class="read"><strong id="speed"></strong>WIND</div>
+  </div>
+  <button id="menu" aria-controls="panel" aria-expanded="true" title="Show or hide the controls (H)">−</button>
+  <dialog id="notes"><form method="dialog"><button autofocus>Close ×</button></form>
+    <h2>Inside the tree</h2>
+    <p id="segments"></p>
+    <p>A fixed 60 Hz solver sums drag and weight from every shoot to the trunk. Each joint bends according to its wood stiffness and section radius. Leaves move with their parent twig and flutter locally.</p>
+    <p>The stress map shows the estimated outer-fibre bending stress at each segment base. The scale saturates at 20 MPa. This is a visual model with illustrative material values. It cannot predict failure or tree safety.</p>
+    <p>Use Swing mass to attach a 2.5 kg test weight to a low branch. The simulation projects the weight clear of moving wood while keeping a 0.78 m tether. A brief ring marks contact. Change the mass under Mechanics. At zero, the weight is removed.</p>
+    <p>Contacts colours overlapping disk proxies red. A worker looks for neighbours and tests seven hinge angles per interacting blade. The pair inspector checks the two folded meshes directly. Side view turns the camera 70°. The two leaves may overlap in projection while remaining apart in depth.</p>
+    <p>Check surfaces measures the whole canopy at the displayed instant, including newly created crossings. The check tests deformed triangles through their cutout masks and approximates petioles and wood by tapered segments. Residual crossings are possible in crowded foliage. Orbiting the camera does not change the result.</p>
+    <p>Drag to orbit, scroll to zoom, right-drag to pan. Press Space to pause or H to hide the controls. Releasing the growth slider restores the selected year from the same seed. Use the die to sample another tree.</p>
+    <p>Click for a gust. Press I for the lighting controls. Right-drag to aim the sun or moon. Press B to hide the leaves, M for clay and H to hide the controls. Press L to follow one leaf or F for a camera flight. Drift follows four trees under moving clouds. Choose a species to stay with that tree or All trees for the 28-second sequence. Use C to switch the clouds on or off. Breeze circles the tree continuously and moves closer to the lower forks. Orbit has two 12-second camera moves. One circles the crown. The other passes a cluster of leaves. Choose a new tree to start its sequence. Storm sends two strong gusts across the crown and lets the branches settle. Orbit returns to the longer flight. Choose Leaves to follow a single blade. During flight, Space holds the camera while wind continues. Drag to take control, or press Escape to frame the tree in the studio.</p>
+    <a href="./FOREST.md" target="_blank" rel="noopener">Equations and library API ↗</a>
+  </dialog>
+  <div id="error" role="alert" hidden></div>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+
+> living-forest@1.1.0 test
+> node --test tests/*.test.js
+
+480 leaves, 2311 finite disk tests, 285 contacts, no misses.
+42438 leaves, 284143 tests, 11935 contacts, 6625 blades adjusted, 7865 original pairs separated.
+✔ Finite oriented disks have chord, radial and plane separation checks (0.680041ms)
+✔ The spatial hash finds exactly the same blade pairs as exhaustive search (19.603042ms)
+✔ Two coplanar blades rotate apart with their pivots fixed as the branch moves (0.905792ms)
+✔ A full seeded crown responds to local collisions. Rotations and leaf counts stay bounded. (2086.155791ms)
+✔ All species expose an inspectable twig and make bounded contact corrections (5371.826834ms)
+{
+  hits: 414,
+  post: 0,
+  min: 0.0015911152000566305,
+  max: 0.00750604813334543,
+  maxError: 2.4022927855417496e-14
+}
+✔ Contact film tracks actual shared lamina points before and after correction (3726.559208ms)
+✔ Finite capsule contact handles endpoints, parallel spans, crossings and tangency (1.030666ms)
+✔ A moving tether stays attached, clears the trunk and registers real impacts on every species (1782.306958ms)
+✔ The sleeve detaches during juvenile growth and remounts on the same span (68.91525ms)
+✔ The load affects bending at the support and the root (424.476375ms)
+✔ Internal contact forces cancel at the root and are active during a gust (272.844ms)
+✔ Continuous camera motion and matching loop tangents in both orientations (6.185208ms)
+✔ The opening shot clears every woody span on the animated default tree (1933.710625ms)
+✔ The demo plants 10,000 stems, including all four species, with conservative rock clearance (52.459375ms)
+✔ Recover surface elevations from actual tile triangles, including both diagonals and edges (14.19325ms)
+✔ Pinned roots in the valley — slope (3.875167ms)
+✔ Pinned roots in the valley — hollow (1.198208ms)
+✔ Pinned roots in the valley — tile boundary (1.048459ms)
+✔ Sphere contact follows the slope normal and shoot constraints inherit the optional surface (57.503791ms)
+✔ Seed, density, exclusion, chronological rewind and cleanup (9.976792ms)
+✔ Wind front propagates, shelters downwind, rings down and has identical trunk phase at every LOD (1.533833ms)
+✔ The public API runs the original full maple through the macro and wide shots (1501.699166ms)
+✔ A planted tree follows the exact triangle surface in world space and rejects rocks (63.962167ms)
+✔ Opposite paired maple buds and alternate buds share the transported branch frame (147.258792ms)
+✔ Upstream crowding changes the local wind. Gravity and flow act independently. (0.4145ms)
+✔ Angular feedback has a per-step rate limit while wind continues at display rate (0.3625ms)
+✔ The background solver receives the phase, orientation, shelter and gravity of every blade (1.935959ms)
+✔ A displayed-pose snapshot searches every deformed blade, including new crossings (3586.352667ms)
+✔ Study has eleven shots, with 70 leaf frames and no test load (225.3125ms)
+✔ Study shows only separated meshes throughout the paired closeup (2551.487958ms)
+✔ Same maple topology, shared bearing, distinct speed and stress histories (3314.868208ms)
+✔ Beam section obeys fourth and third power laws. Drag is signed and quadratic. (0.460292ms)
+✔ A seed reproduces geometry independently of the wind. (140.04375ms)
+✔ Without loads or initial momentum the reference configuration is an equilibrium. (125.299792ms)
+✔ Root moment equals the sum of independent gravity torques, including leaf mass. (32.090417ms)
+✔ Removing foliage reduces both weight and initial wind force. (22.6025ms)
+✔ A stiffer tree at low wind bends less. Heading reverses horizontal load. (535.125792ms)
+✔ A moving pulse bends a still canopy, then damped motion decays. (940.432ms)
+✔ A larger damping ratio attenuates free motion. (223.9965ms)
+✔ Growth creates shoots in parent order and conserves each segment length. (154.076292ms)
+✔ A fixed step gives matching trajectories for 30 Hz and 60 Hz callers. (224.24325ms)
+✔ All species remain finite under severe loading and enforce the angular bound. (1259.510375ms)
+✔ Parameters are range checked atomically. (17.942459ms)
+ℹ tests 43
+ℹ suites 0
+ℹ pass 43
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7589.5575

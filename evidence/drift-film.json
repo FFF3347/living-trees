@@ -1,0 +1,121 @@
+{
+  "film": {
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 3840,
+        "height": 2160,
+        "color_space": "bt709",
+        "color_transfer": "bt709",
+        "color_primaries": "bt709",
+        "r_frame_rate": "60/1",
+        "duration": "28.000000",
+        "nb_frames": "1680"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "48000",
+        "channels": 2,
+        "r_frame_rate": "0/0",
+        "duration": "28.000000",
+        "nb_frames": "1314"
+      },
+      {
+        "codec_name": "bin_data",
+        "codec_type": "data",
+        "r_frame_rate": "0/0",
+        "duration": "28.000000",
+        "nb_frames": "4"
+      }
+    ],
+    "chapters": [
+      {
+        "start_time": "0.000000",
+        "end_time": "7.000000",
+        "tags": {
+          "title": "Red maple · Drift"
+        }
+      },
+      {
+        "start_time": "7.000000",
+        "end_time": "14.000000",
+        "tags": {
+          "title": "English oak · Drift"
+        }
+      },
+      {
+        "start_time": "14.000000",
+        "end_time": "21.000000",
+        "tags": {
+          "title": "Silver birch · Drift"
+        }
+      },
+      {
+        "start_time": "21.000000",
+        "end_time": "28.000000",
+        "tags": {
+          "title": "Weeping willow · Drift"
+        }
+      }
+    ],
+    "maxTimeError": 3e-7
+  },
+  "decoded": 1680,
+  "distinct": 1680,
+  "analysisSize": [
+    256,
+    144
+  ],
+  "takes": [
+    {
+      "start": 0,
+      "end": 7,
+      "title": "Red maple · Drift",
+      "minLuma": 102.8166504,
+      "maxLuma": 128.9956868,
+      "peakStep": 5.5309516,
+      "peakFrame": 176,
+      "cutStep": null,
+      "medianStep": 2.3487413,
+      "p95Step": 5.3046604
+    },
+    {
+      "start": 7,
+      "end": 14,
+      "title": "English oak · Drift",
+      "minLuma": 98.1631673,
+      "maxLuma": 125.5036621,
+      "peakStep": 5.5692546,
+      "peakFrame": 660,
+      "cutStep": 39.7312283,
+      "medianStep": 2.9463976,
+      "p95Step": 5.145752
+    },
+    {
+      "start": 14,
+      "end": 21,
+      "title": "Silver birch · Drift",
+      "minLuma": 116.211697,
+      "maxLuma": 139.8635525,
+      "peakStep": 2.4822862,
+      "peakFrame": 1080,
+      "cutStep": 34.5921766,
+      "medianStep": 1.3915473,
+      "p95Step": 2.2964138
+    },
+    {
+      "start": 21,
+      "end": 28,
+      "title": "Weeping willow · Drift",
+      "minLuma": 94.998291,
+      "maxLuma": 122.793674,
+      "peakStep": 5.0008409,
+      "peakFrame": 1500,
+      "cutStep": 41.8889431,
+      "medianStep": 2.730957,
+      "p95Step": 4.7380642
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "width": 3840,
+  "height": 2160,
+  "fps": 60,
+  "interval": 15,
+  "statistic": "median",
+  "occlusionTest": false,
+  "comparison": [
+    {
+      "sunlit": {
+        "seconds": 4,
+        "leafTips": 32785,
+        "cameraPx": 42.7,
+        "leafPx": 7.207
+      },
+      "glint": {
+        "seconds": 4.5,
+        "leafTips": 33065,
+        "cameraPx": 26.964,
+        "leafPx": 9.457
+      }
+    },
+    {
+      "sunlit": {
+        "seconds": 4.5,
+        "leafTips": 31995,
+        "cameraPx": 23.856,
+        "leafPx": 9.328
+      },
+      "glint": {
+        "seconds": 5.333,
+        "leafTips": 32155,
+        "cameraPx": 15.38,
+        "leafPx": 6.803
+      }
+    },
+    {
+      "sunlit": {
+        "seconds": 5,
+        "leafTips": 31530,
+        "cameraPx": 12.872,
+        "leafPx": 7.936
+      },
+      "glint": {
+        "seconds": 6.167,
+        "leafTips": 31533,
+        "cameraPx": 7.989,
+        "leafPx": 8.201
+      }
+    },
+    {
+      "sunlit": {
+        "seconds": 5.5,
+        "leafTips": 31536,
+        "cameraPx": 15.433,
+        "leafPx": 6.067
+      },
+      "glint": {
+        "seconds": 7,
+        "leafTips": 31510,
+        "cameraPx": 8.89,
+        "leafPx": 11.446
+      }
+    }
+  ]
+}

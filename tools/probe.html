@@ -1,0 +1,41 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Forest | draw cost</title>
+<script type="module">
+import * as T from '../lib/three.module.min.js';
+if(window.report) await report({log:"probe ready"});
+const r = new T.WebGLRenderer({antialias:false});
+r.setSize(1920,1080);
+document.body.append(r.domElement);
+const gl=r.getContext(), debug=gl.getExtension('WEBGL_debug_renderer_info');
+const camera=new T.PerspectiveCamera(48,16/9,.1,600);
+camera.position.set(0,90,185);
+camera.lookAt(0,0,0);
+const g=new T.IcosahedronGeometry(1.4,0), m=new T.MeshNormalMaterial();
+const next=()=>window.report?report({tick:true}):new Promise(requestAnimationFrame);
+const records=[];
+for(const mode of ['instanced','separate','instanced']){
+  if(window.report) await report({log:mode});
+  const s=new T.Scene(), batch=new T.InstancedMesh(g,m,10000);
+  for(let i=0;i<10000;i++){
+    const a=new T.Matrix4().makeTranslation((i%100-50)*2,3,Math.floor(i/100-50)*2);
+    if(mode==='instanced')batch.setMatrixAt(i,a);
+    else {const o=new T.Mesh(g,m);o.position.setFromMatrixPosition(a);o.frustumCulled=false;s.add(o)}
+  }
+  if(mode==='instanced')s.add(batch);
+  const samples=[],pixel=new Uint8Array(4);
+  for(let i=-5;i<40;i++){
+    await next();
+    const start=performance.now();
+    camera.position.x+=.005;
+    r.render(s,camera);
+    gl.readPixels(960,540,1,1,gl.RGBA,gl.UNSIGNED_BYTE,pixel);
+    if(i>=0)samples.push(performance.now()-start);
+  }
+  samples.sort((a,b)=>a-b);
+  records.push({mode,calls:r.info.render.calls,p50:samples[19],p95:samples[37]});
+  batch.dispose();
+}
+const log=JSON.stringify({ua:navigator.userAgent,renderer:debug?gl.getParameter(debug.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER),size:[gl.drawingBufferWidth,gl.drawingBufferHeight],records});
+if(window.report) await report({log,done:true});else document.body.prepend(log);
+</script>

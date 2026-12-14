@@ -1,0 +1,18 @@
+{
+    "streams": [
+        {
+            "codec_name": "h264",
+            "width": 1920,
+            "height": 960,
+            "r_frame_rate": "60/1",
+            "duration": "6.000000",
+            "nb_frames": "360"
+        },
+        {
+            "codec_name": "aac",
+            "r_frame_rate": "0/0",
+            "duration": "6.000000",
+            "nb_frames": "283"
+        }
+    ]
+}

@@ -1,0 +1,58 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Studio smoke test</title>
+<script type="importmap">{"imports":{"three":"../lib/three.module.min.js"}}</script>
+<script type="module">
+import {TreeSimulation,Terrain,plantTree,treeView} from '../forest/index.js';
+import {studio} from '../studio.js';
+import * as T from 'three';
+
+const renderer=new T.WebGLRenderer({antialias:true});
+renderer.setSize(960,540);
+renderer.shadowMap.enabled=true;
+const camera=new T.PerspectiveCamera(42,16/9,.02,160);
+camera.position.set(4,5,15);
+camera.lookAt(0,4,0);
+const scene=new T.Scene();
+const ground=studio(scene,false);
+const gl=renderer.getContext();
+const snapshots=[],contacts=[];
+renderer.render(scene,camera);
+const baseline={...renderer.info.memory};
+for(const surface of [null,new Terrain({bounds:[-14,-14,14,14],columns:112,tileSize:16,height:(x,z)=>.6+.23*x+.17*z+.12*Math.sin(x*2+z)})]){
+  const sim=surface?plantTree({surface,x:2,z:-2}):new TreeSimulation();
+  const view=treeView(sim);
+  scene.add(view.group);
+  for(const wire of [false,true]){
+    view.display({wire});sim.step();view.update();
+    ground(camera,sim);renderer.render(scene,camera);
+    snapshots.push({wire,tilted:!!surface,triangles:renderer.info.render.triangles,leaves:sim.leaves,error:gl.getError()});
+  }
+  if(surface){
+    const g=view.group.children[0].geometry;
+    const p=g.attributes.position;
+    const origin=view.group.position;
+    if(!origin.equals(sim.origin))throw Error('Misplaced origin');
+    for(const age of [1,.1,.35,.6,.9,1]){
+      sim.configure({age});
+      view.update();
+      renderer.render(scene,camera);
+      let maxGap=0;
+      const scale=sim.nodes[0].thickness,first=g.userData.rootBase+43;
+      for(let i=first;i<first+43;i++){
+        const h=surface.heightAt(origin.x+p.getX(i)*scale,origin.z+p.getZ(i)*scale);
+        maxGap=Math.max(maxGap,Math.abs(origin.y+p.getY(i)*scale-h));
+      }
+      if(maxGap>1e-6||gl.getError())throw Error('Collar separation '+maxGap);
+      contacts.push({age,maxGap});
+    }
+  }
+  view.dispose();view.dispose();
+  renderer.render(scene,camera);
+  for(const k of ['geometries','textures']){
+    if(renderer.info.memory[k]!==baseline[k])throw Error('Leaked '+k);
+  }
+}
+if(snapshots.some(s=>s.error!==0||s.leaves!==42438||s.triangles<=0))throw Error('Studio failed');
+await window.report({log:JSON.stringify({snapshots,contacts,baseline,after:renderer.info.memory}),done:true});
+</script>

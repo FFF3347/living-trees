@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maple 19 · Branch growth</title>
+<style>
+  *{box-sizing:border-box}
+  body{background:#141917;color:#eeeae0;font:14px/1.5 system-ui;margin:0;min-height:100dvh;display:grid;align-items:center}
+  main{width:min(94vw,calc((100dvh - 196px)*16/9));margin:auto}
+  header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  header{margin:18px 0}
+  h1{margin:0;font:normal clamp(22px,2.2vw,32px)/1.2 Georgia,serif;letter-spacing:-.04em}
+  h1 i{color:#baac92}
+  button,a{font:inherit;color:#eeeae0;cursor:pointer;border:0;background:none;padding:4px 0;border-bottom:1px solid transparent}
+  a{text-underline-offset:4px}
+  button:hover,button[aria-pressed=true]{color:#ffcc86;border-color:currentColor}
+  figure{position:relative;aspect-ratio:16/9;overflow:hidden;margin:0;background:#edece8;--cut:43%}
+  img{position:absolute;width:100%;inset:0;pointer-events:none}
+  #before{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+  #handle{position:absolute;height:100%;left:var(--cut);width:1px;background:white}
+  #handle:after{content:"↔";position:absolute;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:#141917;color:white;border:1px solid white;font:20px/37px system-ui;width:37px;text-align:center}
+  input{position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:ew-resize;opacity:0}
+  figure:focus-within{outline:2px solid #ffcc86;outline-offset:2px}
+  .label{position:absolute;top:12px;padding:4px 10px;color:white;background:#141917de;border-radius:3px;font-size:12px}
+  #left{left:12px}#right{right:12px}
+  footer{color:#bfbfb6;font-size:13px;margin:12px 0 18px}
+  .note{color:#e0d9cc;max-width:76ch;margin:0}
+  .note a{color:#ffd49c;white-space:nowrap}
+  footer{align-items:baseline}
+  #clay{border:1px solid #eeeae052;border-radius:100px;padding:5px 13px;min-width:106px}
+  #clay[aria-pressed=true]{color:#141917;background:#f1d6ab}
+  @media(max-width:950px){nav{order:3;flex-basis:100%;justify-content:flex-start}#clay{margin-left:auto}}
+  @media(max-aspect-ratio:1/1),(max-height:570px){main{width:96vw}header,footer{margin:12px 6px}nav{gap:16px}.label{top:6px}}
+</style>
+<main>
+  <header>
+    <h1>Maple 19 <i> / Branch growth</i></h1>
+    <nav aria-label="Camera">
+      <button data-frame="1" aria-pressed="true">Limb</button>
+      <button data-frame="5" aria-pressed="false">Collar</button>
+      <button data-frame="2" aria-pressed="false">Bark</button>
+      <button data-frame="3" aria-pressed="false">Fork</button>
+      <button data-frame="4" aria-pressed="false">Shoots</button>
+      <button data-frame="6" aria-pressed="false">Bud</button>
+      <button data-frame="7" aria-pressed="false">Crown</button>
+    </nav>
+    <button id="clay" aria-pressed="false">Show clay</button>
+  </header>
+  <figure>
+    <img id="after" src="limbs/Branches-1.jpg" alt="New sculpted wood">
+    <img id="before" src="limbs/BoughOld-1.jpg" alt="Previous tree model">
+    <span id="left" class="label">1.7</span><span id="right" class="label">1.8</span>
+    <span id="handle"></span>
+    <input type="range" value="43" min="0" max="100" step=".1" aria-label="Amount of previous model visible">
+  </figure>
+  <footer>
+    <p class="note" aria-live="polite"><span id="caption"></span> <a href="#" id="paper" rel="noopener" target="_blank"></a></p>
+    <a href="../forest.html?flight=branches">Follow the live branch ↗</a>
+  </footer>
+</main>
+<script type="module">
+  const $=q=>document.querySelector(q);
+  const light='https://wp.faculty.wmi.amu.edu.pl/Self.html';
+  const union='https://www.mdpi.com/1999-4907/14/5/1041';
+  const notes=[
+    ['Drag to compare the same moment. The lower limb now bows under the crown and turns up towards its first fork.', 'Growth model',light],
+    ['The thicker side of an inclined limb catches the light. The cracks are part of its surface. Try the clay view.', 'Reaction wood in poplar','https://pmc.ncbi.nlm.nih.gov/articles/PMC429355/'],
+    ['A daughter emerges from a widening shoulder. The grain follows it into the fork.', 'Branch unions',union],
+    ['A lateral shoot can have a shorter partner or a dormant bud opposite it. Look above the large fork.', 'Red maple traits','https://www.bates.edu/canopy/species/red-maple/'],
+    ['Follow the swelling underneath the limb, then the crease where the upper surface meets the trunk.', 'Branch collars','https://www.mdpi.com/2223-7747/12/23/4060'],
+    ['The terminal bud sits between two smaller buds. Look for overlapping scales and pale marks on the twig.', 'Bud scales','https://gobotany.nativeplanttrust.org/species/acer/rubrum/'],
+    ['The same seed and the same joints. Compare the bends of the lower branches and the small forks at the crown edge.', 'Light competition',light]
+  ];
+  let frame=1,clay=false;
+  function show(){
+    $('#before').src='limbs/'+(clay?'CastOld':'BoughOld')+'-'+frame+'.jpg';
+    $('#after').src='limbs/'+(clay?'Cast':'Branches')+'-'+frame+'.jpg';
+    const [text,study,url]=notes[frame-1];
+    $('#caption').textContent=text;
+    $('#paper').href=url;
+    $('#paper').textContent=study+' ↗';
+    $('#clay').textContent=clay?'Show bark':'Show clay';
+    $('#clay').setAttribute('aria-pressed',clay);
+    for(const b of document.querySelectorAll('[data-frame]'))b.setAttribute('aria-pressed',Number(b.dataset.frame)===frame);
+  }
+  for(const b of document.querySelectorAll('[data-frame]'))b.onclick=()=>{frame=Number(b.dataset.frame);show()};
+  $('#clay').onclick=()=>{clay=!clay;show()};
+  show();
+  $('input').oninput=e=>{
+    const v=Number(e.target.value);
+    $('figure').style.setProperty('--cut',v+'%');
+    $('#left').hidden=v<15;
+    $('#right').hidden=v>85;
+  };
+</script>
+</html>

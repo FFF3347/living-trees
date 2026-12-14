@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Living Forest · Lamina</title>
+  <meta name="theme-color" content="#000000">
+  <style>
+    *{box-sizing:border-box}
+    [hidden]{display:none!important}
+    body{margin:0;background:black;color:#f4f4ef;font:15px -apple-system,BlinkMacSystemFont,Arial,sans-serif;overflow:hidden}
+    main{height:100vh;height:100dvh;display:grid;place-items:center}
+    canvas{width:100%;height:100%;object-fit:contain;min-height:0;min-width:0;cursor:pointer}
+    #status{position:absolute;font:13px ui-monospace,monospace;letter-spacing:.04em;color:#c8ccc8}
+    nav{position:fixed;bottom:max(10px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;padding:8px 16px;
+      background:#101312f5;border:1px solid #313631;border-radius:30px;width:min(680px,98%);font-size:13px;
+      transition:opacity .2s;white-space:nowrap}
+    body.idle nav:not(:hover):not(:focus-within){opacity:0;pointer-events:none}
+    body.idle canvas{cursor:none}
+    a,button{font:inherit;background:none;text-decoration:none;color:#dfe4df;border:none;padding:5px;cursor:pointer}
+    button[aria-pressed="true"],button:hover,a:hover{color:#73efd2}
+    #play{min-width:54px}
+    #seek{flex:1;min-width:15px;accent-color:#89ecd2;cursor:pointer}
+    output{font:12px ui-monospace,monospace}
+    @media(max-width:640px){nav{padding:5px 10px;gap:4px;font-size:12px}output,nav a{display:none}}
+  </style>
+  <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+</head>
+<body>
+  <main>
+    <canvas aria-label="Two red maple leaves and a cross section. The turquoise ring marks contact. Press Space to pause or resume, use the arrow keys to step, and press H to hide the controls."></canvas>
+    <div id="status" role="status">Simulating the branch…</div>
+    <nav hidden aria-label="Playback">
+      <a href="./forest.html?flight=drift">← Trees</a>
+      <button id="play" title="Space">Pause</button>
+      <button id="back" title="Previous frame (←)" aria-label="Previous frame">◀</button>
+      <input type="range" min="0" max="359" step="1" value="0" id="seek" aria-label="Frame">
+      <button id="step" title="Next frame (→)" aria-label="Next frame">▶</button>
+      <output></output>
+      <button id="slow" title="Quarter speed" aria-pressed="false">¼×</button>
+      <button id="contact" title="Replay the approach and release at quarter speed" aria-pressed="false">Loop contact</button>
+    </nav>
+  </main>
+  <script type="module" src="./lamina.js"></script>
+</body>
+</html>

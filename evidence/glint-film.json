@@ -1,0 +1,64 @@
+{
+  "film": {
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 3840,
+        "height": 2160,
+        "color_space": "bt709",
+        "color_transfer": "bt709",
+        "color_primaries": "bt709",
+        "r_frame_rate": "60/1",
+        "duration": "14.000000",
+        "nb_frames": "840"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "48000",
+        "channels": 2,
+        "r_frame_rate": "0/0",
+        "duration": "14.000000",
+        "nb_frames": "658"
+      },
+      {
+        "codec_name": "bin_data",
+        "codec_type": "data",
+        "r_frame_rate": "0/0",
+        "duration": "14.000000",
+        "nb_frames": "1"
+      }
+    ],
+    "chapters": [
+      {
+        "start_time": "0.000000",
+        "end_time": "14.000000",
+        "tags": {
+          "title": "Red maple · Glint"
+        }
+      }
+    ],
+    "maxTimeError": 3e-7
+  },
+  "decoded": 840,
+  "distinct": 840,
+  "analysisSize": [
+    256,
+    144
+  ],
+  "takes": [
+    {
+      "start": 0,
+      "end": 14,
+      "title": "Red maple · Glint",
+      "minLuma": 105.6431749,
+      "maxLuma": 134.6565755,
+      "peakStep": 4.6062012,
+      "peakFrame": 179,
+      "cutStep": null,
+      "medianStep": 1.6063097,
+      "p95Step": 3.8428819
+    }
+  ]
+}

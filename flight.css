@@ -1,0 +1,108 @@
+@import "./style.css";
+/* The camera travels on the same WebGL canvas as the studio. */
+#loading{position:fixed;inset:0;z-index:30;display:grid;place-content:center;gap:10px;text-align:center;color:#fff4dc;background:linear-gradient(#241a1e55,#18121699),#5d4640 url("./evidence/drift-maple.jpg") center/cover}
+#loading span{font:normal clamp(36px,4.6vw,74px)/1 Georgia,serif;letter-spacing:-.055em}
+#loading small{font:13px system-ui,sans-serif;letter-spacing:.035em}
+html.touring body>:not(#loading):not(#scene):not(#flight):not(#light-tools):not(#error):not(script){display:none!important}
+html.touring #flight{position:fixed;inset:0;pointer-events:none;z-index:3;--gap:clamp(15px,2.4vw,40px)}
+#flight-title{position:absolute;top:var(--gap);left:var(--gap);display:grid;gap:2px;color:#193629;letter-spacing:-.02em;text-shadow:0 0 11px #edece8,0 0 20px #edece8}
+#flight-title span{font:normal clamp(25px,2.4vw,40px)/1 Georgia,serif;letter-spacing:-.055em}
+#flight-title i{font:italic 15px/1.45 Georgia,serif}
+#rail{position:absolute;pointer-events:auto;display:flex;align-items:center;gap:13px;padding:6px;color:#faf9f3;background:rgba(21,34,28,.91);border-radius:40px;box-shadow:0 5px 20px #30241318}
+#rail{bottom:max(var(--gap),env(safe-area-inset-bottom));left:50%;transform:translateX(-50%)}
+#rail button,#tour{display:flex;align-items:center;justify-content:center;gap:7px}
+#hold,#explore{height:35px;border-radius:24px;transition:background .17s}
+#hold{width:35px;color:#fff;border:1px solid #ffffff4a}
+#hold:hover{background:#ffffff35}
+#route{display:grid;width:clamp(90px,12vw,190px);margin-top:3px}
+#route label{display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#ffffffe0}
+#flight-clock,#wind-live{font:10px var(--mono);font-variant-numeric:tabular-nums}
+#wind-live{min-width:69px;border-left:1px solid #ffffff36;padding:3px 0 3px 12px;text-align:center}
+#time{--p:0%;margin:0;height:17px;display:block}
+#time::-webkit-slider-runnable-track{background:linear-gradient(to right,#f4e9c8 var(--p),#ffffff38 var(--p))}
+#time::-webkit-slider-thumb{background:#fff4d9;width:7px;height:7px;margin-top:-2.5px}
+#time::-moz-range-track{background:#ffffff4a}
+#time::-moz-range-thumb{background:#fff4d9;border:0;width:8px;height:8px}
+#time::-moz-range-progress{background:#fff4d9}
+#flight :focus-visible{outline:2px solid #f6c36a;outline-offset:2px}
+#explore{color:#183327;background:#f7f6ef;padding:0 15px;font-size:12px;font-weight:540}
+#explore:hover{background:white}
+#tour{border:1px solid var(--line);color:var(--ink);width:100%;font-weight:510;font-size:11px;margin:0 0 6px;border-radius:7px;padding:6px 9px}
+#tour:hover{background:#eef3eb}
+#tour span{margin-left:auto;font:10px var(--mono);opacity:.65}
+@media(max-width:480px){#wind-live{display:none}#rail{gap:11px}#flight-title i{font-size:13px}#route{width:clamp(86px,31vw,128px)}#explore{padding-inline:12px}}
+@media(max-height:470px){#rail{bottom:8px}#flight-title{top:12px}}
+#detail{color:#fff;height:35px;font-size:12px;padding:0 5px}
+#detail:hover,#material:hover,#wood-shot:hover,#branch-shot:hover,#bare:hover{color:#f6c36a}
+#material,#wood-shot,#branch-shot,#bare{color:#fff;font:inherit;font-size:12px;text-decoration:none;cursor:pointer}
+#material[hidden],#bare[hidden],#branch-shot[hidden]{display:none}
+#material[aria-pressed=true],#bare[aria-pressed=true]{color:#f6c36a}
+html.relief #flight-title{color:#f8ebd5;text-shadow:none}
+html.relief #rail{background:#121817e8;border:1px solid #fff3}
+@media(max-width:615px){#wind-live{display:none}#rail{gap:9px}}
+@media(max-width:492px){#detail{display:none!important}#rail{gap:8px}#explore svg{display:none}}
+@media(max-width:374px){#wood-shot{display:none}}
+@media(max-width:418px){#route{width:78px}#explore{padding-inline:9px}}
+html.clean body>:not(#scene):not(#error){display:none!important}
+@media(max-width:380px){#route{width:76px}#rail{gap:7px}}
+aside,#dock,#legend,#probe,dialog{-webkit-backdrop-filter:none;backdrop-filter:none;background:#fffffff2}
+.branch-study{display:block;font:500 11px/1.4 system-ui;text-align:center;padding:5px;color:inherit;text-decoration:none}
+.branch-study:hover,.branch-study:focus-visible{text-decoration:underline}
+
+/* Light controls live outside the rail so they stay available on takeover. */
+#light-tools{position:fixed;z-index:5;top:22px;right:246px;color:#f7f4eb;--amber:#ffd69a;font:12px/1.35 -apple-system,BlinkMacSystemFont,sans-serif}
+html.touring #light-tools{top:clamp(15px,2.4vw,40px);right:clamp(15px,2.4vw,40px)}
+body.compact #light-tools{right:114px;top:28px}
+html.touring body.compact #light-tools{top:15px;right:15px}
+#light-tools [hidden]{display:none!important}
+#light-open,#light-body{background:#101b1ee8;border:1px solid #ffffff32;box-shadow:0 4px 16px #00000010}
+#light-open{display:flex;align-items:center;gap:9px;padding:6px 12px 6px 7px;border-radius:30px;margin-left:auto;font-size:12px}
+#light-tools button:hover,#light-tools button[aria-pressed=true]{color:var(--amber)}
+.orb{display:block;width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1px #ffffff24}
+#light-body{position:absolute;top:44px;right:0;width:min(364px,calc(100vw - 30px));padding:16px 17px 11px;border-radius:17px;max-height:calc(100dvh - 152px);overflow:auto;scrollbar-width:thin}
+.light-head{display:flex;align-items:center;justify-content:space-between}
+.light-head h2{font:normal 24px/1 Georgia,serif;margin:0;color:inherit;letter-spacing:-.6px;text-transform:none}
+#light-open[aria-expanded=true] svg{transform:rotate(180deg)}
+#light-presets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 8px;margin:19px -4px 10px}
+#light-presets button{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10px;padding:0}
+#light-presets .orb{width:100%;height:auto;aspect-ratio:1.52;border-radius:6px}
+#light-presets [aria-pressed=true] .orb{outline:1px solid var(--amber);outline-offset:3px}
+#light-tune{margin-top:16px;padding-top:12px;border-top:1px solid #fff3}
+#light-aim,#light-reset{padding:4px 8px;border-radius:15px;border:1px solid #fff4;font-size:11px}
+#light-aim[aria-pressed=true]{background:#ffbf731c;border-color:var(--amber)}
+#light-values{margin-top:10px}
+#light-values label{display:grid;grid-template-columns:67px auto 56px;align-items:center;gap:6px;min-height:28px;font-size:11px;color:#eeece5}
+#light-values output{font:10px var(--mono);color:#ffebd3;text-align:right}
+#light-values input{margin:0;width:100%;min-width:0}
+#light-values input::-webkit-slider-runnable-track{background:linear-gradient(to right,var(--amber) var(--p),#ffffff3b var(--p))}
+#light-values input::-webkit-slider-thumb{background:var(--amber)}
+#light-values input::-moz-range-progress{background:var(--amber)}
+#light-tune p{margin:12px 0 2px;text-align:center;font-size:11px;color:#c1c5bf}
+#scene.place-light{cursor:crosshair}
+html.sky-active #flight-title{color:white;text-shadow:0 1px 3px #12191894}
+html.sky-active:not(.touring) header{color:white;text-shadow:0 1px 5px #0006}
+html.sky-active header i,html.sky-active .mark{color:white}
+@media(max-width:785px){
+  #light-tools,body.compact #light-tools{right:96px;top:26px}
+  html:not(.touring) body:has(#panel.visible) #light-tools{display:none}
+  #light-body{position:fixed;top:73px;right:15px}
+}
+@media(max-width:525px){#light-open span,#light-open svg{display:none}#light-open{padding:5px}}
+
+
+#foliage-controls{position:absolute;top:var(--gap);left:var(--gap);pointer-events:auto;display:flex;gap:6px}
+#flight-species,#ground,:is(#growth-shot,#weather-shot,#wide-shot,#cloud-toggle){width:auto;height:36px;border-radius:22px;padding:0 14px;color:#faf9f3;border:1px solid #ffffff32;background:#101b1ee8;font:12px system-ui;cursor:pointer}
+:is(#growth-shot,#weather-shot,#wide-shot,#cloud-toggle){display:inline-flex;align-items:center;text-decoration:none;box-sizing:border-box}
+:is(#growth-shot,#weather-shot,#wide-shot,#cloud-toggle):hover{color:#ffd69a;border-color:#ffd69a}
+#growth-shot{color:#fff0be;border-color:#fff0be66}
+#flight-species{appearance:auto;padding-right:6px}
+#flight-species option{background:#101b1e}
+#ground[aria-pressed=true]{color:#ffd69a;border-color:#ffd69a}
+#lamina-shot,#leaf-shot{font-size:12px;color:#fff;text-decoration:none}
+#lamina-shot:hover,#leaf-shot:hover{color:#ffd69a}
+#flight [hidden]{display:none!important}
+@media(max-width:680px){#rail{max-width:calc(100vw - 12px);flex-wrap:wrap;justify-content:center;border-radius:22px;width:max-content}}
+@media(max-width:540px){#wood-shot{display:none}#foliage-controls{top:15px}}
+@media(max-width:560px){#foliage-controls{max-width:calc(100vw - 112px);flex-wrap:wrap}#foliage-controls a{padding:0 9px}}
+@media(max-width:405px){#branch-shot{display:none}#ground{padding:0 8px}#flight-species{max-width:118px}}
+@media(max-width:370px){#foliage-controls{flex-direction:column;align-items:flex-start}}
